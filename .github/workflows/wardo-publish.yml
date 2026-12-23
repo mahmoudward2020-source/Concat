@@ -1,0 +1,60 @@
+name: Wardo publish (Windows)
+
+# Takes the artifact a Wardo build run produced and attaches it to a release,
+# so the installer can be downloaded without signing in to GitHub.
+# Nothing in the repository is changed: this only creates a release.
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'Run id to take the wardo-windows artifact from'
+        required: true
+        default: '51404226709'
+      tag:
+        description: 'Release tag (leave empty for build-<run_id>)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: The artifact from that run
+        uses: actions/download-artifact@v4
+        with:
+          name: wardo-windows
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: out
+
+      - name: What we got
+        run: ls -la out
+
+      - name: The release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_ID: ${{ inputs.run_id }}
+          TAG_INPUT: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          tag="${TAG_INPUT:-build-$RUN_ID}"
+          echo "Tag: $tag"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$tag" out/* --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$tag" out/* \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "Wardo build $RUN_ID" \
+              --notes "Concat for Windows, built from run $RUN_ID." \
+              --prerelease
+          fi
+          url=$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json url --jq .url)
+          echo "Release: $url" >> "$GITHUB_STEP_SUMMARY"
+          gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets \
+            --jq '.assets[] | "\(.name) \(.size) bytes \(.url)"' | tee -a "$GITHUB_STEP_SUMMARY"

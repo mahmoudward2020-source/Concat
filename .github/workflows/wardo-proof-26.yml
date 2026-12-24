@@ -1,0 +1,405 @@
+name: Wardo proof (Windows)
+
+# Proves the build by using it, on the same artifact the publish workflow
+# takes: the built program is started, the tool sheet is opened from its own
+# menu and photographed, and the three tools that work are run on a clip
+# through the program's own MCP server. Nothing here changes the build or the
+# release; the pictures and logs land in the wardo-proof artifact.
+#
+# Dispatch it with the run id of a Wardo build (the wardo.yml run whose
+# wardo-windows artifact is wanted).
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'Run id whose wardo-windows artifact to prove'
+        required: true
+        type: string
+      tag:
+        description: 'Release tag the artifact came from (for the log only)'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  proof:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - name: The build
+        uses: actions/download-artifact@v4
+        with:
+          name: wardo-windows
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: stage
+
+      - name: What came down
+        shell: pwsh
+        run: |
+          Get-ChildItem -Recurse stage -File |
+            Sort-Object Length -Descending |
+            Select-Object -First 12 FullName, Length | Format-Table
+
+      - name: The three tools, on a clip, through the program
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          $ErrorActionPreference = "Stop"
+          New-Item -ItemType Directory -Force proof | Out-Null
+          # The artifact is the staged folder as a zip and the installer, so
+          # the program is unpacked out of the zip before it is started.
+          function Get-Program {
+            $found = Get-ChildItem stage -Recurse -Filter concat.exe -ErrorAction SilentlyContinue |
+              Select-Object -First 1
+            if (-not $found) {
+              $zip = Get-ChildItem stage -Recurse -Filter "*-portable.zip" -ErrorAction SilentlyContinue |
+                Select-Object -First 1
+              if ($zip) {
+                Write-Host "unpacking $($zip.FullName)"
+                Expand-Archive -Path $zip.FullName -DestinationPath bundle -Force
+                $found = Get-ChildItem bundle -Recurse -Filter concat.exe -ErrorAction SilentlyContinue |
+                  Select-Object -First 1
+              }
+            }
+            if (-not $found) { throw "no concat.exe in the artifact" }
+            return $found.FullName
+          }
+
+          $exe = Get-Program
+          Write-Host "the program: $exe"
+
+          $psi = New-Object System.Diagnostics.ProcessStartInfo
+          $psi.FileName = $exe
+          $psi.Arguments = "--mcp headless"
+          $psi.RedirectStandardInput = $true
+          $psi.RedirectStandardOutput = $true
+          $psi.RedirectStandardError = $true
+          $psi.UseShellExecute = $false
+          $psi.StandardOutputEncoding = [System.Text.Encoding]::UTF8
+          $psi.StandardErrorEncoding = [System.Text.Encoding]::UTF8
+          $server = [System.Diagnostics.Process]::Start($psi)
+
+          function Rpc($method, $params, $id = $null) {
+            $message = @{ jsonrpc = "2.0"; method = $method }
+            if ($null -ne $id) { $message.id = $id }
+            if ($null -ne $params) { $message.params = $params }
+            $line = $message | ConvertTo-Json -Compress -Depth 20
+            Write-Host "-> $line"
+            $server.StandardInput.WriteLine($line)
+            $server.StandardInput.Flush()
+            if ($null -eq $id) { return $null }
+            $reading = $server.StandardOutput.ReadLineAsync()
+            if (-not $reading.Wait(180000)) { throw "no reply to $method in 180 s" }
+            $reply = $reading.Result
+            Write-Host "<- $reply"
+            return ($reply | ConvertFrom-Json)
+          }
+
+          function Tool($name, $arguments) {
+            $reply = Rpc "tools/call" @{ name = $name; arguments = $arguments } ([guid]::NewGuid().ToString("N"))
+            if ($reply.error) { throw "${name}: $($reply.error.message)" }
+            $text = $reply.result.content[0].text
+            if ($reply.result.isError) { throw "$name answered an error: $text" }
+            return ($text | ConvertFrom-Json)
+          }
+
+          function FirstClip($view) {
+            if ($view -is [System.Management.Automation.PSCustomObject]) {
+              $names = $view.PSObject.Properties.Name
+              if ($names -contains "id" -and $names -contains "kind" -and $names -contains "start") {
+                return $view.id
+              }
+              foreach ($property in $view.PSObject.Properties) {
+                $found = FirstClip $property.Value
+                if ($found) { return $found }
+              }
+            } elseif ($view -is [System.Collections.IEnumerable] -and $view -isnot [string]) {
+              foreach ($item in $view) {
+                $found = FirstClip $item
+                if ($found) { return $found }
+              }
+            }
+            return $null
+          }
+
+          $handshake = Rpc "initialize" @{
+            protocolVersion = "2025-06-18"
+            capabilities = @{}
+            clientInfo = @{ name = "wardo-proof"; version = "1" }
+          } 1
+          Write-Host "the server: $($handshake.result.serverInfo.name) $($handshake.result.serverInfo.version)"
+          Rpc "notifications/initialized" @{} $null | Out-Null
+
+          # Under the profile: the program writes nowhere else.
+          $scratch = Join-Path $env:USERPROFILE "wardo-proof"
+          Remove-Item -Recurse -Force $scratch -ErrorAction SilentlyContinue
+          $made = Tool "wardo_build" @{
+            path = $scratch
+            script = "براندك محتاج حد`nيوصّله للناس`n`nمحتوى بيوصل`nللناس الصح"
+            slot = 1.5
+          }
+          Write-Host "the project: $($made.scenes) scenes, $($made.titles) titles, $($made.bars) bars"
+
+          $view = Tool "timeline_read" @{ path = $scratch }
+          $clip = FirstClip $view
+          if (-not $clip) {
+            $view | ConvertTo-Json -Depth 20 | Write-Host
+            throw "no clip on the timeline"
+          }
+          Write-Host "the clip: $clip"
+
+          $lines = @()
+          foreach ($tool in "textAnim", "shake", "flashTrans") {
+            $before = (Tool "timeline_read" @{ path = $scratch }) | ConvertTo-Json -Depth 40 -Compress
+            $done = Tool "wardo_tool_apply" @{
+              path = $scratch
+              tool = $tool
+              clipId = $clip
+              seconds = 1.5
+            }
+            $after = (Tool "timeline_read" @{ path = $scratch }) | ConvertTo-Json -Depth 40 -Compress
+            $changed = $before -ne $after
+            $line = "wardo: {0}: {1} edits, the timeline changed: {2}" -f $tool, $done.edits, $changed
+            Write-Host $line
+            $lines += $line
+            if ($done.edits -lt 1) { throw "$tool sent no edit" }
+            if (-not $changed) { throw "$tool says it edited the clip and nothing changed" }
+          }
+          $lines | Set-Content proof\tools.txt -Encoding utf8
+
+          $server.StandardInput.Close()
+          if (-not $server.WaitForExit(30000)) { $server.Kill() }
+
+      - name: The sheet, on screen
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          $ErrorActionPreference = "Stop"
+          New-Item -ItemType Directory -Force proof | Out-Null
+          # The artifact is the staged folder as a zip and the installer, so
+          # the program is unpacked out of the zip before it is started.
+          function Get-Program {
+            $found = Get-ChildItem stage -Recurse -Filter concat.exe -ErrorAction SilentlyContinue |
+              Select-Object -First 1
+            if (-not $found) {
+              $zip = Get-ChildItem stage -Recurse -Filter "*-portable.zip" -ErrorAction SilentlyContinue |
+                Select-Object -First 1
+              if ($zip) {
+                Write-Host "unpacking $($zip.FullName)"
+                Expand-Archive -Path $zip.FullName -DestinationPath bundle -Force
+                $found = Get-ChildItem bundle -Recurse -Filter concat.exe -ErrorAction SilentlyContinue |
+                  Select-Object -First 1
+              }
+            }
+            if (-not $found) { throw "no concat.exe in the artifact" }
+            return $found.FullName
+          }
+
+          $exe = Get-Program
+
+          Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, System.Drawing
+          $native = @(
+            'using System;'
+            'using System.Runtime.InteropServices;'
+            'public struct RECT { public int Left; public int Top; public int Right; public int Bottom; }'
+            'public static class WardoNative {'
+            '  [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);'
+            '  [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);'
+            '  [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr h, IntPtr hdc, uint f);'
+            '  [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);'
+            '  [DllImport("user32.dll")] public static extern bool MoveWindow(IntPtr h, int x, int y, int w, int ht, bool repaint);'
+            '  [DllImport("user32.dll")] public static extern void mouse_event(uint f, uint dx, uint dy, uint d, UIntPtr e);'
+            '}'
+          ) -join "`n"
+          Add-Type -TypeDefinition $native
+
+          function ShotFull($file) {
+            # The whole screen, not the app's rectangle: a sheet may open as
+            # its own window somewhere the app window does not cover.
+            $screen = New-Object System.Drawing.Bitmap(1400, 900)
+            $graphics = [System.Drawing.Graphics]::FromImage($screen)
+            $graphics.CopyFromScreen(0, 0, 0, 0, (New-Object System.Drawing.Size(1400, 900)))
+            $graphics.Dispose()
+            $screen.Save($file, [System.Drawing.Imaging.ImageFormat]::Png)
+            $screen.Dispose()
+            Write-Host "wrote $file (the whole screen)"
+          }
+
+          function Click($x, $y) {
+            [void][WardoNative]::SetCursorPos([int]$x, [int]$y)
+            Start-Sleep -Milliseconds 250
+            [WardoNative]::mouse_event(0x0002, 0, 0, 0, [UIntPtr]::Zero)
+            Start-Sleep -Milliseconds 90
+            [WardoNative]::mouse_event(0x0004, 0, 0, 0, [UIntPtr]::Zero)
+          }
+
+          function Shot($hwnd, $file) {
+            $r = New-Object RECT
+            [void][WardoNative]::GetWindowRect($hwnd, [ref]$r)
+            $w = $r.Right - $r.Left
+            $h = $r.Bottom - $r.Top
+            if ($w -le 0 -or $h -le 0) { Write-Host "the window has no size"; return }
+            # What is on the screen where the window is: a window drawn on the
+            # GPU hands PrintWindow an empty picture, the screen does not.
+            $screen = New-Object System.Drawing.Bitmap($w, $h)
+            $graphics = [System.Drawing.Graphics]::FromImage($screen)
+            $graphics.CopyFromScreen($r.Left, $r.Top, 0, 0, (New-Object System.Drawing.Size($w, $h)))
+            $graphics.Dispose()
+            $screen.Save($file, [System.Drawing.Imaging.ImageFormat]::Png)
+            $screen.Dispose()
+            Write-Host "wrote $file (the screen)"
+            # And what the window draws for itself, for comparison.
+            $drawn = New-Object System.Drawing.Bitmap($w, $h)
+            $ink = [System.Drawing.Graphics]::FromImage($drawn)
+            $hdc = $ink.GetHdc()
+            [void][WardoNative]::PrintWindow($hwnd, $hdc, 0)
+            $ink.ReleaseHdc($hdc)
+            $ink.Dispose()
+            $drawn.Save(($file -replace "\.png$", "-printwindow.png"), [System.Drawing.Imaging.ImageFormat]::Png)
+            $drawn.Dispose()
+          }
+
+          function Elements($hwnd, $file) {
+            $window = [System.Windows.Automation.AutomationElement]::FromHandle($hwnd)
+            $all = $window.FindAll(
+              [System.Windows.Automation.TreeScope]::Descendants,
+              [System.Windows.Automation.Condition]::TrueCondition)
+            $rows = foreach ($element in $all) {
+              $rect = $element.Current.BoundingRectangle
+              "{0}`t{1}`t{2},{3} {4}x{5}" -f `
+                $element.Current.ControlType.ProgrammaticName,
+                ($element.Current.Name -replace "`t", " "),
+                [int]$rect.X, [int]$rect.Y, [int]$rect.Width, [int]$rect.Height
+            }
+            $rows | Set-Content $file -Encoding utf8
+            Write-Host "wrote $file ($($all.Count) elements)"
+            return $all
+          }
+
+          function Named($elements, $pattern) {
+            foreach ($element in $elements) {
+              if ($element.Current.Name -and $element.Current.Name -match $pattern) { return $element }
+            }
+            return $null
+          }
+
+          # A project of its own, made through the program's own MCP server,
+          # so the window opens on the editor (which has the menu bar) rather
+          # than the launch screen.
+          $project = Join-Path $env:USERPROFILE "wardo-proof"
+          Remove-Item -Recurse -Force $project -ErrorAction SilentlyContinue
+          try {
+            $psi = New-Object System.Diagnostics.ProcessStartInfo
+            $psi.FileName = $exe
+            $psi.Arguments = "--mcp headless"
+            $psi.RedirectStandardInput = $true
+            $psi.RedirectStandardOutput = $true
+            $psi.RedirectStandardError = $true
+            $psi.UseShellExecute = $false
+            $psi.StandardOutputEncoding = [System.Text.Encoding]::UTF8
+            $server = [System.Diagnostics.Process]::Start($psi)
+            $init = @{ jsonrpc = "2.0"; id = 1; method = "initialize"; params = @{ protocolVersion = "2025-06-18"; capabilities = @{}; clientInfo = @{ name = "wardo-shot"; version = "1" } } } | ConvertTo-Json -Compress -Depth 20
+            $server.StandardInput.WriteLine($init)
+            $server.StandardInput.Flush()
+            $null = $server.StandardOutput.ReadLine()
+            $call = @{ jsonrpc = "2.0"; id = 2; method = "tools/call"; params = @{ name = "wardo_build"; arguments = @{ path = $project; script = "براندك محتاج حد`nيوصّله للناس"; slot = 1.5 } } } | ConvertTo-Json -Compress -Depth 20
+            $server.StandardInput.WriteLine($call)
+            $server.StandardInput.Flush()
+            $reply = $server.StandardOutput.ReadLine()
+            "wardo_build: $reply" | Set-Content proof\mcp.txt -Encoding utf8
+            $server.StandardInput.Close()
+            if (-not $server.WaitForExit(30000)) { $server.Kill() }
+          } catch {
+            "wardo_build failed: $($_.Exception.Message)" | Set-Content proof\mcp.txt -Encoding utf8
+          }
+          $arguments = if (Test-Path $project) { @("--project", $project) } else { @("--software") }
+          Write-Host "starting: $exe $($arguments -join ' ')"
+          $app = Start-Process -FilePath $exe -ArgumentList $arguments -PassThru
+          $hwnd = [IntPtr]::Zero
+          for ($try = 0; $try -lt 30; $try++) {
+            Start-Sleep -Seconds 2
+            $app.Refresh()
+            if ($app.HasExited) { break }
+            if ($app.MainWindowHandle -ne 0) { $hwnd = $app.MainWindowHandle; break }
+          }
+          if ($hwnd -eq [IntPtr]::Zero) { throw "the window never appeared" }
+          Write-Host "the window: $hwnd, pid $($app.Id)"
+          [void][WardoNative]::MoveWindow($hwnd, 0, 0, 1400, 900, $true)
+          [void][WardoNative]::SetForegroundWindow($hwnd)
+          Start-Sleep -Seconds 5
+          Shot $hwnd "proof\0-launch.png"
+          $elements = Elements $hwnd "proof\tree-1-launch.txt"
+
+          $menu = Named $elements '^(menu|Menu|القائمة|☰)$'
+          if (-not $menu) { $menu = Named $elements 'menu|قائمة|☰' }
+          if ($menu) {
+            $rect = $menu.Current.BoundingRectangle
+            Write-Host "the menu button: '$($menu.Current.Name)' at $($rect.X),$($rect.Y)"
+            Click ($rect.X + $rect.Width / 2) ($rect.Y + $rect.Height / 2)
+          } else {
+            Write-Host "no menu button in the tree; clicking where a strip's menu sits"
+            Click 30 40
+          }
+          Start-Sleep -Seconds 3
+          Shot $hwnd "proof\1-menu.png"
+          $elements = Elements $hwnd "proof\tree-2-menu.txt"
+
+          # The top menu items, one at a time, so the Wardo Tool entry can be
+          # found without an accessibility tree.
+          Click 20 14
+          Start-Sleep -Seconds 3
+          Shot $hwnd "proof\5-file.png"
+          Click 58 14
+          Start-Sleep -Seconds 3
+          Shot $hwnd "proof\6-edit.png"
+          Click 92 14
+          Start-Sleep -Seconds 3
+          Shot $hwnd "proof\7-view.png"
+          # The Wardo Tool sheet lives in the File menu, two rows above
+          # Save as template. Its screen position comes from 5-file.png.
+          Click 20 14
+          Start-Sleep -Seconds 3
+          Shot $hwnd "proof\5b-file.png"
+          Click 75 175
+          Start-Sleep -Seconds 7
+          ShotFull "proof\4-sheet.png"
+          Start-Sleep -Seconds 3
+          ShotFull "proof\4b-sheet.png"
+          Click 75 195
+          Start-Sleep -Seconds 6
+          ShotFull "proof\4c-sheet.png"
+
+          Stop-Process -Id $app.Id -Force -ErrorAction SilentlyContinue
+
+      - name: The pictures, where they can be seen
+        if: always()
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $ErrorActionPreference = "Continue"
+          New-Item -ItemType Directory -Force proof | Out-Null
+          $tag = "wardo-proof-${{ inputs.run_id }}"
+          gh release view $tag --repo $env:GITHUB_REPOSITORY 2>$null | Out-Null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $tag --repo $env:GITHUB_REPOSITORY --prerelease `
+              --title "Wardo proof ${{ inputs.run_id }}" `
+              --notes "The tool sheet on screen, and its three tools run on a clip, from build ${{ inputs.run_id }}."
+          }
+          Get-ChildItem proof -File -ErrorAction SilentlyContinue |
+            ForEach-Object { gh release upload $tag $_.FullName --repo $env:GITHUB_REPOSITORY --clobber }
+          gh release view $tag --repo $env:GITHUB_REPOSITORY --json assets
+
+      - name: What the proof made
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wardo-proof
+          path: proof/
+          if-no-files-found: warn

@@ -168,34 +168,39 @@ jobs:
           if (-not $exe) { throw "no concat.exe in the artifact" }
 
           Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, System.Drawing
-          Add-Type -Namespace Wardo -Name Native -MemberDefinition @"
-            [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
-            [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);
-            [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr h, IntPtr hdc, uint f);
-            [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
-            [DllImport("user32.dll")] public static extern bool MoveWindow(IntPtr h, int x, int y, int w, int ht, bool repaint);
-            [DllImport("user32.dll")] public static extern void mouse_event(uint f, uint dx, uint dy, uint d, System.UIntPtr e);
-            public struct RECT { public int Left; public int Top; public int Right; public int Bottom; }
-"@
+          $native = @(
+            'using System;'
+            'using System.Runtime.InteropServices;'
+            'public struct RECT { public int Left; public int Top; public int Right; public int Bottom; }'
+            'public static class WardoNative {'
+            '  [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);'
+            '  [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);'
+            '  [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr h, IntPtr hdc, uint f);'
+            '  [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);'
+            '  [DllImport("user32.dll")] public static extern bool MoveWindow(IntPtr h, int x, int y, int w, int ht, bool repaint);'
+            '  [DllImport("user32.dll")] public static extern void mouse_event(uint f, uint dx, uint dy, uint d, UIntPtr e);'
+            '}'
+          ) -join "`n"
+          Add-Type -TypeDefinition $native
 
           function Click($x, $y) {
-            [void][Wardo.Native]::SetCursorPos([int]$x, [int]$y)
+            [void][WardoNative]::SetCursorPos([int]$x, [int]$y)
             Start-Sleep -Milliseconds 250
-            [Wardo.Native]::mouse_event(0x0002, 0, 0, 0, [UIntPtr]::Zero)
+            [WardoNative]::mouse_event(0x0002, 0, 0, 0, [UIntPtr]::Zero)
             Start-Sleep -Milliseconds 90
-            [Wardo.Native]::mouse_event(0x0004, 0, 0, 0, [UIntPtr]::Zero)
+            [WardoNative]::mouse_event(0x0004, 0, 0, 0, [UIntPtr]::Zero)
           }
 
           function Shot($hwnd, $file) {
-            $r = New-Object Wardo.Native+RECT
-            [void][Wardo.Native]::GetWindowRect($hwnd, [ref]$r)
+            $r = New-Object RECT
+            [void][WardoNative]::GetWindowRect($hwnd, [ref]$r)
             $w = $r.Right - $r.Left
             $h = $r.Bottom - $r.Top
             if ($w -le 0 -or $h -le 0) { Write-Host "the window has no size"; return }
             $bmp = New-Object System.Drawing.Bitmap($w, $h)
             $graphics = [System.Drawing.Graphics]::FromImage($bmp)
             $hdc = $graphics.GetHdc()
-            [void][Wardo.Native]::PrintWindow($hwnd, $hdc, 2)
+            [void][WardoNative]::PrintWindow($hwnd, $hdc, 2)
             $graphics.ReleaseHdc($hdc)
             $graphics.Dispose()
             $bmp.Save($file, [System.Drawing.Imaging.ImageFormat]::Png)
@@ -237,8 +242,8 @@ jobs:
           }
           if ($hwnd -eq [IntPtr]::Zero) { throw "the window never appeared" }
           Write-Host "the window: $hwnd, pid $($app.Id)"
-          [void][Wardo.Native]::MoveWindow($hwnd, 0, 0, 1400, 900, $true)
-          [void][Wardo.Native]::SetForegroundWindow($hwnd)
+          [void][WardoNative]::MoveWindow($hwnd, 0, 0, 1400, 900, $true)
+          [void][WardoNative]::SetForegroundWindow($hwnd)
           Start-Sleep -Seconds 5
           Shot $hwnd "proof\0-launch.png"
           $elements = Elements $hwnd "proof\tree-1-launch.txt"

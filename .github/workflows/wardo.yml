@@ -156,6 +156,31 @@ jobs:
           set -o pipefail
           cargo build --profile app -p concat --target x86_64-pc-windows-msvc 2>&1 | tee build.log
 
+      # The end-to-end test for the Wardo button: it drives the MCP tool the
+      # way the pane does and checks a video came out. It needs a render
+      # adapter, so on a runner without one it is written to pass with a
+      # warning rather than fail.
+      - name: Our end-to-end test (Windows)
+        timeout-minutes: 40
+        shell: bash
+        working-directory: src
+        run: |
+          set -o pipefail
+          cargo test -p concat-mcp --test wardo_e2e -- --nocapture 2>&1 | tee wardo-e2e.log
+
+      - name: Test log to the summary
+        if: always()
+        shell: bash
+        run: |
+          if [ -f src/wardo-e2e.log ]; then
+            {
+              echo '### Wardo end-to-end test'
+              echo '```'
+              tail -n 80 src/wardo-e2e.log
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       - name: Build log to the summary (failure only)
         if: failure()
         shell: bash

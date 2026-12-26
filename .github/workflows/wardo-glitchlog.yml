@@ -1,0 +1,169 @@
+name: Wardo renderer log
+
+# Asks a Wardo build what it can draw with, and keeps the log it writes.
+#
+# The MCP server has no tool that puts an arbitrary package on a clip - the
+# sheet's tools are the only door - so a package the sheet does not name
+# cannot be attached from here. What this run does give is the machine's own
+# answer: the renderer the build finds, the adapter it names, whether a frame
+# draws at all, and every line the app logged while it tried.
+#
+# Dispatch with the run id of a Wardo build.
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'Run id whose wardo-windows artifact to ask'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  log:
+    runs-on: windows-2022
+    timeout-minutes: 25
+    steps:
+      - name: The build
+        uses: actions/download-artifact@v4
+        with:
+          name: wardo-windows
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: stage
+
+      - name: What it says about the renderer
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          $ErrorActionPreference = "Continue"
+          New-Item -ItemType Directory -Force proof | Out-Null
+          function Get-Program {
+            $found = Get-ChildItem stage -Recurse -Filter concat.exe -ErrorAction SilentlyContinue |
+              Select-Object -First 1
+            if (-not $found) {
+              $zip = Get-ChildItem stage -Recurse -Filter "*-portable.zip" -ErrorAction SilentlyContinue |
+                Select-Object -First 1
+              if ($zip) {
+                Expand-Archive -Path $zip.FullName -DestinationPath bundle -Force
+                $found = Get-ChildItem bundle -Recurse -Filter concat.exe -ErrorAction SilentlyContinue |
+                  Select-Object -First 1
+              }
+            }
+            if (-not $found) { throw "no concat.exe in the artifact" }
+            return $found.FullName
+          }
+          $exe = Get-Program
+          Write-Host "the program: $exe"
+
+          $psi = New-Object System.Diagnostics.ProcessStartInfo
+          $psi.FileName = $exe
+          $psi.Arguments = "--mcp headless"
+          $psi.RedirectStandardInput = $true
+          $psi.RedirectStandardOutput = $true
+          $psi.RedirectStandardError = $true
+          $psi.UseShellExecute = $false
+          $psi.StandardOutputEncoding = [System.Text.Encoding]::UTF8
+          $psi.StandardErrorEncoding = [System.Text.Encoding]::UTF8
+          $server = [System.Diagnostics.Process]::Start($psi)
+
+          function Rpc($method, $params, $id = $null) {
+            $message = @{ jsonrpc = "2.0"; method = $method }
+            if ($null -ne $id) { $message.id = $id }
+            if ($null -ne $params) { $message.params = $params }
+            $line = $message | ConvertTo-Json -Compress -Depth 20
+            Write-Host "-> $line"
+            $server.StandardInput.WriteLine($line)
+            $server.StandardInput.Flush()
+            if ($null -eq $id) { return $null }
+            $reading = $server.StandardOutput.ReadLineAsync()
+            if (-not $reading.Wait(180000)) { throw "no reply to $method in 180 s" }
+            $reply = $reading.Result
+            Write-Host "<- $reply"
+            return ($reply | ConvertFrom-Json)
+          }
+          function Tool($name, $arguments) {
+            $reply = Rpc "tools/call" @{ name = $name; arguments = $arguments } ([guid]::NewGuid().ToString("N"))
+            if ($reply.error) { throw "${name}: $($reply.error.message)" }
+            $text = $reply.result.content[0].text
+            if ($reply.result.isError) { throw "$name answered an error: $text" }
+            return ($text | ConvertFrom-Json)
+          }
+
+          $handshake = Rpc "initialize" @{
+            protocolVersion = "2025-06-18"
+            capabilities = @{}
+            clientInfo = @{ name = "wardo-log"; version = "1" }
+          } 1
+          Write-Host "the server: $($handshake.result.serverInfo.name) $($handshake.result.serverInfo.version)"
+          Rpc "notifications/initialized" @{} $null | Out-Null
+
+          $scratch = Join-Path $env:USERPROFILE "wardo-log"
+          Remove-Item -Recurse -Force $scratch -ErrorAction SilentlyContinue
+          try {
+            $made = Tool "wardo_build" @{
+              path = $scratch
+              script = "براندك محتاج حد`nيوصّله للناس"
+              slot = 1.5
+            }
+            Write-Host "the project: $($made.scenes) scenes"
+          } catch {
+            "wardo_build failed: $($_.Exception.Message)" | Set-Content proof\build-error.txt -Encoding utf8
+          }
+          try {
+            $probe = Tool "wardo_probe" @{}
+            $probe | ConvertTo-Json -Depth 20 | Set-Content proof\probe.json -Encoding utf8
+            Write-Host "the probe: $($probe | ConvertTo-Json -Depth 6 -Compress)"
+          } catch {
+            "wardo_probe failed: $($_.Exception.Message)" | Set-Content proof\probe-error.txt -Encoding utf8
+          }
+          $server.StandardInput.Close()
+          if (-not $server.WaitForExit(30000)) { $server.Kill() }
+
+      - name: The log it wrote
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          $ErrorActionPreference = "Continue"
+          New-Item -ItemType Directory -Force proof\logs | Out-Null
+          $places = @(
+            (Join-Path $env:APPDATA "concat"),
+            (Join-Path $env:APPDATA "Concat"),
+            (Join-Path $env:LOCALAPPDATA "concat"),
+            (Join-Path $env:LOCALAPPDATA "Concat"),
+            (Join-Path $env:APPDATA "wardo"),
+            (Join-Path $env:LOCALAPPDATA "wardo")
+          )
+          $found = 0
+          foreach ($place in $places) {
+            if (-not (Test-Path $place)) { continue }
+            Get-ChildItem $place -Recurse -File -Include *.log,*.txt -ErrorAction SilentlyContinue |
+              ForEach-Object {
+                $name = ($_.FullName -replace '[:\\/ ]', '_')
+                Copy-Item $_.FullName (Join-Path $PWD ("proof\logs\" + $name)) -Force
+                $found = $found + 1
+              }
+          }
+          Write-Host "log files kept: $found"
+          Get-ChildItem proof -Recurse -File | ForEach-Object { Write-Host $_.FullName $_.Length }
+
+      - name: Keep what it made
+        if: always()
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $ErrorActionPreference = "Continue"
+          New-Item -ItemType Directory -Force proof | Out-Null
+          $tag = "wardo-glitchlog-${{ inputs.run_id }}"
+          gh release view $tag --repo $env:GITHUB_REPOSITORY 2>$null | Out-Null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $tag --repo $env:GITHUB_REPOSITORY --prerelease `
+              --title "Wardo renderer log ${{ inputs.run_id }}" `
+              --notes "What build ${{ inputs.run_id }} says it can draw with, and the log it wrote."
+          }
+          Get-ChildItem proof -File -Recurse -ErrorAction SilentlyContinue |
+            ForEach-Object { gh release upload $tag $_.FullName --repo $env:GITHUB_REPOSITORY --clobber }

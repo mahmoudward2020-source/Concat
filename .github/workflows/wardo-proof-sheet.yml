@@ -540,6 +540,35 @@ jobs:
             }
           }
           $pkgLines | Set-Content proof\packages.txt -Encoding utf8
+          # The three that arrange pictures sharing the frame: they need two
+          # clips up at once, so a tone is written and laid twice, overlapping.
+          foreach ($tool in "radialLayout", "scatterLayout", "deckLayout") {
+            try {
+              $path3 = Join-Path $env:USERPROFILE ("wardo-layout-" + $tool)
+              Remove-Item -Recurse -Force $path3 -ErrorAction SilentlyContinue
+              $null = Tool "wardo_build" @{
+                path = $path3
+                script = "براندك محتاج حد`nيوصّله للناس`n`nمحتوى بيوصل`nللناس الصح"
+                slot = 1.5
+              }
+              $layoutSound = Join-Path $env:USERPROFILE "layout-tone.wav"
+              MakeTone $layoutSound 1.0 440
+              $bin = Tool "media_import" @{ path = $path3; file = $layoutSound }
+              $media = "$($bin.createdId)"
+              if (-not $media) { $lines += "wardo: ${tool}: the tone did not import"; continue }
+              $view = Tool "timeline_read" @{ path = $path3 }
+              $lane = "$($view.timeline.tracks[0].id)"
+              $first = "$((Tool "clip_add" @{ path = $path3; mediaId = $media; trackId = $lane; start = 0.0 }).createdId)"
+              $second = "$((Tool "clip_add" @{ path = $path3; mediaId = $media; trackId = $lane; start = 0.5 }).createdId)"
+              if (-not $first -or -not $second) { $lines += "wardo: ${tool}: no two clips to arrange"; continue }
+              $before = (Tool "timeline_read" @{ path = $path3 }) | ConvertTo-Json -Depth 40 -Compress
+              $applied = Tool "wardo_tool_apply" @{ path = $path3; tool = $tool; clipId = $first; seconds = 1.0 }
+              $after = (Tool "timeline_read" @{ path = $path3 }) | ConvertTo-Json -Depth 40 -Compress
+              $lines += ("wardo: {0}: {1} edits, the timeline changed: {2}, on two clips sharing the frame" -f $tool, $applied.edits, ($before -ne $after))
+            } catch {
+              $lines += "wardo: ${tool}: error: $($_.Exception.Message)"
+            }
+          }
           # ── The rest of the sheet, from the program's own list ────────────
           # The sheet is the list: every tool the build says is ready is run
           # here, so a patch that adds a tool needs no new proof written for

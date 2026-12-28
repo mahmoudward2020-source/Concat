@@ -50,8 +50,8 @@ jobs:
           else
             gh release create "$tag" out/* \
               --repo "$GITHUB_REPOSITORY" \
-              --title "Wardo build $RUN_ID" \
-              --notes "Concat for Windows, built from run $RUN_ID." \
+              --title "Wardo Cat build $RUN_ID" \
+              --notes "Wardo Cat for Windows, built from run $RUN_ID." \
               --prerelease
           fi
           url=$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json url --jq .url)

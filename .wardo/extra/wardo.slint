@@ -1,0 +1,126 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 Wardo Cat
+
+import { Theme } from "../theme/theme.slint";
+import { Glyph } from "../icons.slint";
+import { ActionPair, Modal } from "../primitives/modal.slint";
+
+// واردو كات: a script in, a video out.
+//
+// One field and one button. What it makes is Wardo Cat's own look - cream
+// paper, a white card, navy words, the gold bar under the word being said -
+// and none of that is decided here: `concat-wardo` lays it out and the
+// engine draws it, so what this sheet does is hand the words over and say
+// how it went. The sheet stays open while the video is being made, and is
+// not dismissable then: a build closed out from under itself is a build
+// lost.
+export struct WardoData {
+    open: bool,
+    /// What has been written: a blank line between scenes, a single
+    /// newline for a line break inside one.
+    script: string,
+    /// How long each scene runs, in seconds.
+    slot: float,
+    /// The build running.
+    running: bool,
+    /// What it is doing, or what it did.
+    status: string,
+    /// What went wrong, or empty.
+    error: string,
+    /// The file it wrote, or empty.
+    output: string,
+}
+
+export component WardoDialog inherits Modal {
+    in property <WardoData> data;
+
+    callback script-edited(text: string);
+    callback generate();
+    callback dismissed();
+
+    // The words being edited, held here rather than two-way bound to the
+    // caller's: a TextInput writes to whatever it is bound to, and that
+    // would drop Rust's binding on the first keystroke. Seeded from the
+    // data, and never reseeded while the field has focus, so a republish
+    // mid-sentence cannot move the caret. The voiceover sheet's script box
+    // is the same arrangement.
+    property <string> draft;
+    init => { root.draft = root.data.script; }
+    changed data => {
+        if (!editor.has-focus) {
+            root.draft = root.data.script;
+        }
+    }
+
+    open: root.data.open;
+    title: "واردو كات";
+    glyph: Glyph.sparkle;
+    surface-width: 560px;
+    dismissable: !root.data.running;
+
+    closed => { root.dismissed(); }
+
+    VerticalLayout {
+        padding: 16px;
+        spacing: 12px;
+
+        Text {
+            text: "اكتب الكلام. سيب سطر فاضي بين كل مشهد، والسطر الجديد جوّه المشهد بيكسر السطر.";
+            color: Theme.fg-dim;
+            font-size: Theme.fs;
+            wrap: word-wrap;
+        }
+
+        // The script. A multi-line TextInput in a field of its own: Slint
+        // has no multi-line field to borrow, and the sheet should not bring
+        // a second widget style into the window for one box.
+        Rectangle {
+            min-height: 240px;
+            background: editor.has-focus ? Theme.field-active : Theme.field;
+            border-radius: Theme.r;
+            border-width: 1px;
+            border-color: editor.has-focus ? Theme.accent : Theme.line;
+            clip: true;
+
+            editor := TextInput {
+                x: 12px;
+                y: 10px;
+                width: parent.width - 24px;
+                height: parent.height - 20px;
+                single-line: false;
+                wrap: word-wrap;
+                read-only: root.data.running;
+                text <=> root.draft;
+                color: Theme.fg;
+                font-size: Theme.fs;
+                selection-background-color: Theme.accent;
+                selection-foreground-color: Theme.on-accent;
+                edited => { root.script-edited(self.text); }
+            }
+        }
+
+        if (root.data.status != "") : Text {
+            text: root.data.status;
+            color: Theme.fg-muted;
+            font-size: Theme.fs-sm;
+            wrap: word-wrap;
+        }
+
+        if (root.data.error != "") : Text {
+            text: root.data.error;
+            color: Theme.danger;
+            font-size: Theme.fs-sm;
+            wrap: word-wrap;
+        }
+
+        ActionPair {
+            cancel-label: "إقفال";
+            cancel-enabled: !root.data.running;
+            action-label: root.data.running ? "بيتعمل…" : "اعمل الفيديو";
+            action-enabled: !root.data.running;
+            action-glyph: Glyph.sparkle;
+            cancel => { root.dismissed(); }
+            act => { root.generate(); }
+        }
+    }
+}

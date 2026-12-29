@@ -1,1 +1,1 @@
-uiSequence,bounce,autoInOut,textPro
+uiSequence,bounce,autoInOut,textPro,textWave,cinematicTitle,textMaskSlide,textSoftWipe

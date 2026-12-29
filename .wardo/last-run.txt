@@ -1,3 +1,71 @@
-run 52613843184
+run 52614661886
 
-no proof.log
+  Downloaded static_assertions v1.1.0
+   --> patches\whisper-rs-sys\build.rs:158:13
+   Compiling static_assertions v1.1.0
+   --> crates\wardocat-wardo\src\anim.rs:436:24
+   --> crates\wardocat-mcp\src\tools.rs:599:4
+wardo: changed []
+wardo: left the picture as it was []
+wardo: shade changed []
+wardo: shade left the picture as it was []
+wardo: uiSequence edits=118 frames 4377 and 8580 bytes
+wardo: bounce edits=118 frames 4377 and 8538 bytes
+wardo: autoInOut edits=533 frames 4377 and 9720 bytes
+wardo: textPro edits=118 frames 4377 and 8541 bytes
+wardo: motion moved ["uiSequence", "bounce", "autoInOut", "textPro"]
+wardo: audioReverb edits=1 level Some(-24.137573) -> Some(-21.821119) (moved true), tail None -> None (moved false)
+wardo: audioEcho edits=1 level Some(-24.137573) -> Some(-24.279714) (moved false), tail None -> None (moved false)
+wardo: audioRadio edits=1 level Some(-24.137573) -> Some(-24.086423) (moved false), tail None -> None (moved false)
+wardo: audioMuffle edits=1 level Some(-24.137573) -> Some(-24.25564) (moved false), tail None -> None (moved false)
+wardo: audioEQ edits=1 level Some(-24.137573) -> Some(-23.716071) (moved false), tail None -> None (moved false)
+wardo: audioClean edits=1 level Some(-24.137573) -> Some(-24.197436) (moved false), tail None -> None (moved false)
+wardo: audioChorus edits=1 level Some(-24.137573) -> Some(-30.311215) (moved true), tail None -> None (moved false)
+wardo: audioTremolo edits=1 level Some(-24.137573) -> Some(-26.406395) (moved true), tail None -> None (moved false)
+wardo: audioPan edits=1 level Some(-24.137573) -> Some(-28.071567) (moved true), tail None -> None (moved false)
+wardo: sound changed ["audioReverb", "audioChorus", "audioTremolo", "audioPan"]
+wardo: sound left as it was ["audioEcho", "audioRadio", "audioMuffle", "audioEQ", "audioClean"]
+wardo: textHighlight edits=1 11248 bytes -> 18878 bytes
+wardo: textBox edits=1 11248 bytes -> 18622 bytes
+wardo: textUnderline edits=1 11248 bytes -> 11438 bytes
+wardo: wordColor edits=1 11248 bytes -> 11217 bytes
+wardo: kashida edits=1 11248 bytes -> 11163 bytes
+wardo: arabicDigits edits=1 13695 bytes -> 13445 bytes
+wardo: harakat edits=1 11248 bytes -> 11798 bytes
+wardo: text changed ["textHighlight", "textBox", "textUnderline", "wordColor", "kashida", "arabicDigits", "harakat"]
+wardo: text left the picture as it was []
+wardo: scrambleText edits=17 frames 9483 10099 8965 bytes
+wardo: wordRotator edits=4 frames 6615 6180 4894 bytes
+wardo: exploder edits=136 frames 10268 11218 14419 bytes
+wardo: uiToggle edits=6 79270 bytes -> 78489 bytes
+wardo: uiProgress edits=30 79270 bytes -> 80186 bytes
+wardo: uiSlider edits=6 79270 bytes -> 79427 bytes
+wardo: uiToast edits=12 79270 bytes -> 74836 bytes
+wardo: uiLoader edits=15 79270 bytes -> 80569 bytes
+wardo: uiStatus edits=8 79270 bytes -> 82559 bytes
+wardo: cursor edits=6 79270 bytes -> 79388 bytes
+wardo: hover edits=10 79270 bytes -> 83044 bytes
+wardo: spotlight edits=16 79270 bytes -> 18784 bytes
+wardo: barChart edits=8 79270 bytes -> 70344 bytes
+wardo: donutChart edits=24 79270 bytes -> 82724 bytes
+wardo: lineChart edits=30 79270 bytes -> 85399 bytes
+wardo: gauge edits=30 79270 bytes -> 81952 bytes
+wardo: steps edits=8 79270 bytes -> 79487 bytes
+wardo: pictogram edits=20 79270 bytes -> 82178 bytes
+wardo: callout edits=44 79270 bytes -> 86186 bytes
+wardo: ui changed ["uiToggle", "uiProgress", "uiSlider", "uiToast", "uiLoader", "uiStatus", "cursor", "hover", "spotlight", "barChart", "donutChart", "lineChart", "gauge", "steps", "pictogram", "callout"]
+wardo: ui left the picture as it was []
+wardo: hover edits=10 79270 bytes -> 83044 bytes
+wardo: spotlight edits=16 79270 bytes -> 18784 bytes
+wardo: barChart edits=8 79270 bytes -> 70344 bytes
+wardo: donutChart edits=24 79270 bytes -> 82724 bytes
+wardo: lineChart edits=30 79270 bytes -> 85399 bytes
+wardo: gauge edits=30 79270 bytes -> 81952 bytes
+wardo: steps edits=8 79270 bytes -> 79487 bytes
+wardo: pictogram edits=20 79270 bytes -> 82178 bytes
+wardo: callout edits=44 79270 bytes -> 86186 bytes
+wardo: ui changed ["uiToggle", "uiProgress", "uiSlider", "uiToast", "uiLoader", "uiStatus", "cursor", "hover", "spotlight", "barChart", "donutChart", "lineChart", "gauge", "steps", "pictogram", "callout"]
+wardo: ui left the picture as it was []
+test every_ui_and_chart_tool_leaves_a_frame_before_and_after ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.90s

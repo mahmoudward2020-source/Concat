@@ -5,6 +5,26 @@
 <h1 align="center">Concat</h1>
 <h3 align="center">The free, open-source, cross-platform video editor.</h3>
 
+## قاعدة النص العربي — the Arabic text rule
+
+**ممنوع تقسيم نص عربي لحروف منفصلة.** شكل الحرف العربي بيتغيّر بحسب اتصاله
+بالحرف اللى قبله واللى بعده، فالحرف اللى بيتفصل عن كلمته بيتحوّل لشكل تانى.
+أى أداة بتحرّك أو بتلوّن أو بتقصّ جزء من سطر عربي تشتغل **على مستوى الكلمة**،
+ولو محتاجة أصغر من كلمة تشتغل على الـcluster اللى المحرّك بيرسمه، مش على
+`char` من الـ`str`.
+
+**Never split Arabic text into separate letters.** An Arabic letter changes
+shape with what it joins, so a letter drawn on its own is not the letter the
+line draws. Any tool that moves, colours or cuts part of an Arabic line works
+on **whole words** — or on the shaped cluster the engine itself draws, never
+on a `char` taken out of the string.
+
+Any letter-level tool has to be checked against an Arabic frame before it
+counts as working. The tools that write a line over time
+(`sheet::scramble_commands`, `sheet::rotator_commands`,
+`sheet::explode_commands`) follow this rule, and each carries the note above
+its own split.
+
 <div align="center">
 
 <img src="https://cdn.jsdelivr.net/gh/jub0t/Concat@main/assets/editor.png" alt="Concat editor" width="100%" />

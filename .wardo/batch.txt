@@ -1,1 +1,1 @@
-tiltShift,hueCycle,bulge,twirl
+uiSequence,bounce,autoInOut,textPro

@@ -1,90 +1,19 @@
-run 52678283748
+run 52684529448
 
   Downloaded static_assertions v1.1.0
-   --> patches\whisper-rs-sys\build.rs:158:13
-   Compiling static_assertions v1.1.0
-   --> crates\wardocat-wardo\src\anim.rs:439:24
-   --> crates\wardocat-mcp\src\tools.rs:599:4
-wardo: textMaskSlide edits=41 sweep [4377, 4377, 5347, 5422, 5504, 5534, 5549, 5536]
-wardo: textSoftWipe edits=240 sweep [4377, 4377, 4926, 4981, 5079, 5394, 5501, 5595]
-wardo: changed []
-wardo: left the picture as it was []
-wardo: shade changed []
-wardo: shade left the picture as it was []
-wardo: uiSequence edits=118 frames 4377 6645 7995 8018 bytes, asked null values {"distance":0.04,"seconds":0.4,"stagger":0.08}
-wardo: bounce curve peaks at 0.52 of the settle, 1.201 past its rest
-wardo: bounce overshoot frame at 0.89s
-wardo: bounce edits=117 frames 4377 7196 9135 7843 bytes, asked null values {"distance":0.05,"preset":"من فوق","seconds":0.55}
-wardo: autoInOut edits=4 frames 11021 11308 11289 10589 bytes, asked null values {"distance":0.05,"preset":"من فوق","seconds":0.55}
-wardo: textPro edits=54 frames 6518 8788 8670 7811 bytes, asked {"preset":"من فوق","rangeEnd":0.05,"rangeStart":0.0} values {"distance":0.05,"offset":0.0,"preset":"من فوق","rangeEnd":0.05,"rangeStart":0.0,"seconds":0.55}
-wardo: textWave edits=310 frames 8939 9054 9148 9019 bytes, asked null values {"amplitude":0.03,"rate":2.0,"seconds":0.55}
-wardo: cinematicTitle edits=115 frames 4377 5127 6157 8174 bytes, asked null values {"distance":0.05,"preset":"من فوق","seconds":0.55}
-wardo: textMaskSlide edits=121 frames 4377 5536 6505 6190 bytes, asked null values {"distance":0.05,"preset":"من فوق","seconds":0.55}
-wardo: textSoftWipe edits=520 frames 4377 6700 8186 8213 bytes, asked null values {"distance":0.05,"preset":"من فوق","seconds":0.55}
-wardo: motion moved ["uiSequence", "bounce", "autoInOut", "textPro", "textWave", "cinematicTitle", "textMaskSlide", "textSoftWipe"], all of them differently
-wardo: audioReverb edits=1 level Some(-24.137573) -> Some(-21.821119) (moved true), tail None -> None (moved false)
-wardo: audioEcho edits=1 level Some(-24.137573) -> Some(-24.279714) (moved false), tail None -> None (moved false)
-wardo: audioRadio edits=1 level Some(-24.137573) -> Some(-24.086423) (moved false), tail None -> None (moved false)
-wardo: audioMuffle edits=1 level Some(-24.137573) -> Some(-24.25564) (moved false), tail None -> None (moved false)
-wardo: audioEQ edits=1 level Some(-24.137573) -> Some(-23.716071) (moved false), tail None -> None (moved false)
-wardo: audioClean edits=1 level Some(-24.137573) -> Some(-24.197436) (moved false), tail None -> None (moved false)
-wardo: audioChorus edits=1 level Some(-24.137573) -> Some(-30.311215) (moved true), tail None -> None (moved false)
-wardo: audioTremolo edits=1 level Some(-24.137573) -> Some(-26.406395) (moved true), tail None -> None (moved false)
-wardo: audioPan edits=1 level Some(-24.137573) -> Some(-28.071567) (moved true), tail None -> None (moved false)
-wardo: sound changed ["audioReverb", "audioChorus", "audioTremolo", "audioPan"]
-wardo: sound left as it was ["audioEcho", "audioRadio", "audioMuffle", "audioEQ", "audioClean"]
-wardo: textHighlight edits=1 11248 bytes -> 18878 bytes
-wardo: textBox edits=1 11248 bytes -> 18622 bytes
-wardo: textUnderline edits=1 11248 bytes -> 11438 bytes
-wardo: wordColor edits=1 11248 bytes -> 11217 bytes
-wardo: kashida edits=1 11248 bytes -> 11163 bytes
-wardo: arabicDigits edits=1 13695 bytes -> 13445 bytes
-wardo: harakat edits=1 11248 bytes -> 11798 bytes
-wardo: text changed ["textHighlight", "textBox", "textUnderline", "wordColor", "kashida", "arabicDigits", "harakat"]
-wardo: text left the picture as it was []
-wardo: scrambleText edits=17 frames 9483 10099 8965 bytes
-wardo: wordRotator edits=4 frames 6615 6180 4894 bytes
-wardo: exploder edits=136 frames 10268 11218 14419 bytes
-wardo: retime edits=28 keys=26 ease=[0.0,0.0,1.0,1.0] asked=null track=[["offsetX",[[0.0,0.012],[0.03336,-0.0114],[0.06664,0.0108],[0.1,-0.0102],[0.13336,0.0096],[0.16664,-0.009],[0.2,0.0084],[0.23336,-0.0078],[0.26664,0.0072],[0.30000000000000004,-0.0066],[0.33336000000000005,0.006],[0.36664,-0.0054],[0.4,0.0]]],["offsetY",[[0.0,0.02],[0.03336,-0.019],[0.06664,0.018],[0.1,-0.017],[0.13336,0.016],[0.16664,-0.015],[0.2,0.014],[0.23336,-0.013],[0.26664,0.012],[0.30000000000000004,-0.011],[0.33336000000000005,0.01],[0.36664,-0.009],[0.4,0.0]]]]
-wardo: reverseKeys edits=28 keys=26 ease=[0.0,0.0,1.0,1.0] asked=null track=[["offsetX",[[0.5,0.0],[0.5417000000000001,-0.0054],[0.5832999999999999,0.006],[0.625,-0.0066],[0.6667000000000001,0.0072],[0.7082999999999999,-0.0078],[0.75,0.0084],[0.7917,-0.009],[0.8333,0.0096],[0.875,-0.0102],[0.9167,0.0108],[0.9583,-0.0114],[1.0,0.012]]],["offsetY",[[0.5,0.0],[0.5417000000000001,-0.009],[0.5832999999999999,0.01],[0.625,-0.011],[0.6667000000000001,0.012],[0.7082999999999999,-0.013],[0.75,0.014],[0.7917,-0.015],[0.8333,0.016],[0.875,-0.017],[0.9167,0.018],[0.9583,-0.019],[1.0,0.02]]]]
-wardo: mirrorKeys edits=28 keys=26 ease=[0.0,0.0,1.0,1.0] asked=null track=[["offsetX",[[0.0,-0.012],[0.0417,0.0114],[0.0833,-0.0108],[0.125,0.0102],[0.1667,-0.0096],[0.2083,0.009],[0.25,-0.0084],[0.2917,0.0078],[0.3333,-0.0072],[0.375,0.0066],[0.4167,-0.006],[0.4583,0.0054],[0.5,-0.0]]],["offsetY",[[0.0,-0.02],[0.0417,0.019],[0.0833,-0.018],[0.125,0.017],[0.1667,-0.016],[0.2083,0.015],[0.25,-0.014],[0.2917,0.013],[0.3333,-0.012],[0.375,0.011],[0.4167,-0.01],[0.4583,0.009],[0.5,-0.0]]]]
-wardo: staggerKeys edits=28 keys=26 ease=[0.0,0.0,1.0,1.0] asked=null track=[["offsetX",[[0.12,0.012],[0.1617,-0.0114],[0.20329999999999998,0.0108],[0.245,-0.0102],[0.28669999999999995,0.0096],[0.32830000000000004,-0.009],[0.37,0.0084],[0.4117,-0.0078],[0.4533,0.0072],[0.495,-0.0066],[0.5367,0.006],[0.5783,-0.0054],[0.62,0.0]]],["offsetY",[[0.18,0.02],[0.2217,-0.019],[0.2633,0.018],[0.305,-0.017],[0.3467,0.016],[0.3883,-0.015],[0.43,0.014],[0.4717,-0.013],[0.5133,0.012],[0.5549999999999999,-0.011],[0.5967,0.01],[0.6383,-0.009],[0.6799999999999999,0.0]]]]
-wardo: alignKeys edits=14 keys=12 ease=[0.0,0.0,1.0,1.0] asked=null track=[["offsetX",[[0.0,0.012],[0.1,0.0108],[0.2,0.0096],[0.30000000000000004,0.0084],[0.4,-0.0066],[0.5,-0.0054]]],["offsetY",[[0.0,0.02],[0.1,0.018],[0.2,0.016],[0.30000000000000004,0.014],[0.4,-0.011],[0.5,-0.009]]]]
-wardo: randomKeys edits=28 keys=26 ease=[0.0,0.0,1.0,1.0] asked=null track=[["offsetX",[[0.0,0.00970840920507908],[0.0417,0.0026167565084993846],[0.0833,0.00112510381191969],[0.125,-0.003566548884660006],[0.1667,-0.007458201581239702],[0.2083,-0.009749854277819395],[0.25,0.023958493025600908],[0.2917,-0.015933159670978782],[0.3333,0.015375187632441521],[0.375,-0.022116465064138176],[0.4167,0.006791882239282131],[0.4583,0.011700229542702436],[0.5,-0.006591423153877258]]],["offsetY",[[0.0,0.01770840920507908],[0.0417,-0.0049832434915006146],[0.0833,0.008325103811919688],[0.125,-0.010366548884660006],[0.1667,-0.0010582015812397004],[0.2083,-0.015749854277819393],[0.25,0.02955849302560091],[0.2917,-0.021133159670978785],[0.3333,0.02017518763244152],[0.375,-0.026516465064138173],[0.4167,0.010791882239282131],[0.4583,0.008100229542702437],[0.5,-0.006591423153877258]]]]
-wardo: stopMotion edits=26 keys=25 ease=[0.0,0.0,1.0,1.0] asked=null track=[["offsetY",[[0.0,-0.0],[0.041666666666666664,-0.0009166666666666665],[0.08333333333333333,-0.00275],[0.125,-0.004583333333333333],[0.16666666666666666,-0.006416666666666667],[0.20833333333333334,-0.00825],[0.25,-0.010083333333333333],[0.2916666666666667,-0.010666666666666666],[0.3333333333333333,-0.01],[0.375,-0.009333333333333332],[0.4166666666666667,-0.008666666666666666],[0.4583333333333333,-0.008],[0.5,-0.007333333333333333],[0.5416666666666666,-0.005833333333333331],[0.5833333333333334,-0.0035],[0.625,-0.0011666666666666691],[0.6666666666666666,0.0011666666666666691],[0.7083333333333334,0.0035000000000000005],[0.75,0.005833333333333332],[0.7916666666666666,0.007333333333333334],[0.8333333333333334,0.008],[0.875,0.008666666666666666],[0.9166666666666666,0.009333333333333334],[0.9583333333333334,0.009999999999999998],[1.0,0.010666666666666665]]]]
-wardo: loop edits=52 keys=50 ease=[0.0,0.0,1.0,1.0] asked=null track=[["offsetX",[[0.0,0.012],[0.02085,-0.0114],[0.04165,0.0108],[0.0625,-0.0102],[0.08335,0.0096],[0.10415,-0.009],[0.125,0.0084],[0.14585,-0.0078],[0.16665,0.0072],[0.1875,-0.0066],[0.20835,0.006],[0.22915,-0.0054],[0.25,0.0],[0.27085,-0.0114],[0.29165,0.0108],[0.3125,-0.0102],[0.33335,0.0096],[0.35415,-0.009],[0.375,0.0084],[0.39585000000000004,-0.0078],[0.41664999999999996,0.0072],[0.4375,-0.0066],[0.45835000000000004,0.006],[0.47914999999999996,-0.0054],[0.5,0.0]]],["offsetY",[[0.0,0.02],[0.02085,-0.019],[0.04165,0.018],[0.0625,-0.017],[0.08335,0.016],[0.10415,-0.015],[0.125,0.014],[0.14585,-0.013],[0.16665,0.012],[0.1875,-0.011],[0.20835,0.01],[0.22915,-0.009],[0.25,0.0],[0.27085,-0.019],[0.29165,0.018],[0.3125,-0.017],[0.33335,0.016],[0.35415,-0.015],[0.375,0.014],[0.39585000000000004,-0.013],[0.41664999999999996,0.012],[0.4375,-0.011],[0.45835000000000004,0.01],[0.47914999999999996,-0.009],[0.5,0.0]]]]
-wardo: bakeKeys edits=52 keys=50 ease=[0.0,0.0,1.0,1.0] asked=null track=[["offsetX",[[0.0,0.012],[0.041666666666666664,-0.011381294964028777],[0.08333333333333333,0.010783213429256597],[0.125,-0.0102],[0.16666666666666666,0.009584172661870501],[0.20833333333333334,-0.008986091127098323],[0.25,0.0084],[0.2916666666666667,-0.007787050359712231],[0.3333333333333333,0.007188968824940049],[0.375,-0.0066],[0.4166666666666667,0.005989928057553957],[0.4583333333333333,-0.005395683453237411],[0.5,0.0],[0.5416666666666666,0.0],[0.5833333333333334,0.0],[0.625,0.0],[0.6666666666666666,0.0],[0.7083333333333334,0.0],[0.75,0.0],[0.7916666666666666,0.0],[0.8333333333333334,0.0],[0.875,0.0],[0.9166666666666666,0.0],[0.9583333333333334,0.0],[1.0,0.0]]],["offsetY",[[0.0,0.02],[0.041666666666666664,-0.018968824940047962],[0.08333333333333333,0.017972022382094326],[0.125,-0.017000000000000005],[0.16666666666666666,0.015973621103117508],[0.20833333333333334,-0.014976818545163872],[0.25,0.013999999999999999],[0.2916666666666667,-0.012978417266187052],[0.3333333333333333,0.011981614708233416],[0.375,-0.011],[0.4166666666666667,0.009983213429256593],[0.4583333333333333,-0.008992805755395683],[0.5,0.0],[0.5416666666666666,0.0],[0.5833333333333334,0.0],[0.625,0.0],[0.6666666666666666,0.0],[0.7083333333333334,0.0],[0.75,0.0],[0.7916666666666666,0.0],[0.8333333333333334,0.0],[0.875,0.0],[0.9166666666666666,0.0],[0.9583333333333334,0.0],[1.0,0.0]]]]
-wardo: reduceKeys edits=27 keys=25 ease=[0.0,0.0,1.0,1.0] asked=null track=[["offsetX",[[0.0,0.012],[0.0417,-0.0114],[0.0833,0.0108],[0.125,-0.0102],[0.1667,0.0096],[0.2083,-0.009],[0.25,0.0084],[0.2917,-0.0078],[0.3333,0.0072],[0.375,-0.0066],[0.4167,0.006],[0.5,0.0]]],["offsetY",[[0.0,0.02],[0.0417,-0.019],[0.0833,0.018],[0.125,-0.017],[0.1667,0.016],[0.2083,-0.015],[0.25,0.014],[0.2917,-0.013],[0.3333,0.012],[0.375,-0.011],[0.4167,0.01],[0.4583,-0.009],[0.5,0.0]]]]
-wardo: keyType edits=28 keys=26 ease=[0.42,0.0,0.58,1.0] asked={"shape":"ناعم"} track=[["offsetX",[[0.0,0.012],[0.0417,-0.0114],[0.0833,0.0108],[0.125,-0.0102],[0.1667,0.0096],[0.2083,-0.009],[0.25,0.0084],[0.2917,-0.0078],[0.3333,0.0072],[0.375,-0.0066],[0.4167,0.006],[0.4583,-0.0054],[0.5,0.0]]],["offsetY",[[0.0,0.02],[0.0417,-0.019],[0.0833,0.018],[0.125,-0.017],[0.1667,0.016],[0.2083,-0.015],[0.25,0.014],[0.2917,-0.013],[0.3333,0.012],[0.375,-0.011],[0.4167,0.01],[0.4583,-0.009],[0.5,0.0]]]]
-wardo: uiToggle edits=6 79270 bytes -> 78489 bytes
-wardo: uiProgress edits=30 79270 bytes -> 80186 bytes
-wardo: uiSlider edits=6 79270 bytes -> 79427 bytes
-wardo: uiToast edits=12 79270 bytes -> 74836 bytes
-wardo: uiLoader edits=15 79270 bytes -> 80569 bytes
-wardo: uiStatus edits=8 79270 bytes -> 82559 bytes
-wardo: cursor edits=6 79270 bytes -> 79388 bytes
-wardo: hover edits=10 79270 bytes -> 83044 bytes
-wardo: spotlight edits=16 79270 bytes -> 18784 bytes
-wardo: barChart edits=8 79270 bytes -> 70344 bytes
-wardo: donutChart edits=24 79270 bytes -> 82724 bytes
-wardo: lineChart edits=30 79270 bytes -> 85399 bytes
-wardo: gauge edits=30 79270 bytes -> 81952 bytes
-wardo: steps edits=8 79270 bytes -> 79487 bytes
-wardo: pictogram edits=20 79270 bytes -> 82178 bytes
-wardo: callout edits=44 79270 bytes -> 86186 bytes
-wardo: ui changed ["uiToggle", "uiProgress", "uiSlider", "uiToast", "uiLoader", "uiStatus", "cursor", "hover", "spotlight", "barChart", "donutChart", "lineChart", "gauge", "steps", "pictogram", "callout"]
-wardo: ui left the picture as it was []
-wardo: hover edits=10 79270 bytes -> 83044 bytes
-wardo: spotlight edits=16 79270 bytes -> 18784 bytes
-wardo: barChart edits=8 79270 bytes -> 70344 bytes
-wardo: donutChart edits=24 79270 bytes -> 82724 bytes
-wardo: lineChart edits=30 79270 bytes -> 85399 bytes
-wardo: gauge edits=30 79270 bytes -> 81952 bytes
-wardo: steps edits=8 79270 bytes -> 79487 bytes
-wardo: pictogram edits=20 79270 bytes -> 82178 bytes
-wardo: callout edits=44 79270 bytes -> 86186 bytes
-wardo: ui changed ["uiToggle", "uiProgress", "uiSlider", "uiToast", "uiLoader", "uiStatus", "cursor", "hover", "spotlight", "barChart", "donutChart", "lineChart", "gauge", "steps", "pictogram", "callout"]
-wardo: ui left the picture as it was []
-test every_ui_and_chart_tool_leaves_a_frame_before_and_after ... ok
-
-test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 21.90s
+error: package ID specification `wardocat-mcp` did not match any packages
+  Downloaded accesskit_consumer v0.39.2
+  Downloaded daachorse v3.0.3
+  Downloaded crossbeam-utils v0.8.22
+  Downloaded cpal v0.18.2
+  Downloaded clang-sys v1.9.1
+  Downloaded camino v1.2.6
+  Downloaded anstream v1.0.0
+  Downloaded adler2 v2.0.1
+  Downloaded accesskit_winit v0.34.2
+  Downloaded accesskit v0.25.2
+  Downloaded core_detect v1.0.0
+  Downloaded castaway v0.2.4
+  Downloaded bit-vec v0.8.0
+  Downloaded autocfg v1.5.1
+error: package ID specification `wardocat-mcp` did not match any packages

@@ -1,4 +1,4 @@
-run 52642418575
+run 52649070752
 
   Downloaded static_assertions v1.1.0
    --> patches\whisper-rs-sys\build.rs:158:13
@@ -10,15 +10,16 @@ wardo: left the picture as it was []
 wardo: shade changed []
 wardo: shade left the picture as it was []
 wardo: uiSequence edits=118 frames 4377 6645 7995 8018 bytes
-wardo: bounce curve peaks at 0.59 of the settle, 1.090 past its rest
-wardo: bounce overshoot frame at 0.95s
-wardo: bounce edits=117 frames 4377 8628 9131 7820 bytes
+wardo: bounce curve peaks at 0.52 of the settle, 1.201 past its rest
+wardo: bounce overshoot frame at 0.89s
+wardo: bounce edits=117 frames 4377 7196 9135 7843 bytes
+wardo: autoInOut edits=4 frames 11021 11308 11289 10589 bytes
 wardo: textPro edits=118 frames 4377 6645 8620 7805 bytes
 wardo: textWave edits=310 frames 8939 9054 9148 9019 bytes
 wardo: cinematicTitle edits=115 frames 4377 5127 6157 8174 bytes
 wardo: textMaskSlide edits=121 frames 4377 5536 6505 6190 bytes
 wardo: textSoftWipe edits=520 frames 4377 6700 8186 8213 bytes
-thread 'every_motion_tool_moves_the_line_between_two_moments' (5968) panicked at crates\wardocat-mcp\tests\wardo_proof.rs:709:5:
+wardo: motion moved ["uiSequence", "bounce", "autoInOut", "textPro", "textWave", "cinematicTitle", "textMaskSlide", "textSoftWipe"], all of them differently
 wardo: audioReverb edits=1 level Some(-24.137573) -> Some(-21.821119) (moved true), tail None -> None (moved false)
 wardo: audioEcho edits=1 level Some(-24.137573) -> Some(-24.279714) (moved false), tail None -> None (moved false)
 wardo: audioRadio edits=1 level Some(-24.137573) -> Some(-24.086423) (moved false), tail None -> None (moved false)
@@ -60,7 +61,12 @@ wardo: pictogram edits=20 79270 bytes -> 82178 bytes
 wardo: callout edits=44 79270 bytes -> 86186 bytes
 wardo: ui changed ["uiToggle", "uiProgress", "uiSlider", "uiToast", "uiLoader", "uiStatus", "cursor", "hover", "spotlight", "barChart", "donutChart", "lineChart", "gauge", "steps", "pictogram", "callout"]
 wardo: ui left the picture as it was []
-error: test failed, to rerun pass `-p wardocat-mcp --test wardo_proof`
+wardo: hover edits=10 79270 bytes -> 83044 bytes
+wardo: spotlight edits=16 79270 bytes -> 18784 bytes
+wardo: barChart edits=8 79270 bytes -> 70344 bytes
+wardo: donutChart edits=24 79270 bytes -> 82724 bytes
+wardo: lineChart edits=30 79270 bytes -> 85399 bytes
+wardo: gauge edits=30 79270 bytes -> 81952 bytes
 wardo: steps edits=8 79270 bytes -> 79487 bytes
 wardo: pictogram edits=20 79270 bytes -> 82178 bytes
 wardo: callout edits=44 79270 bytes -> 86186 bytes
@@ -68,11 +74,4 @@ wardo: ui changed ["uiToggle", "uiProgress", "uiSlider", "uiToast", "uiLoader", 
 wardo: ui left the picture as it was []
 test every_ui_and_chart_tool_leaves_a_frame_before_and_after ... ok
 
-failures:
-
-failures:
-    every_motion_tool_moves_the_line_between_two_moments
-
-test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.86s
-
-error: test failed, to rerun pass `-p wardocat-mcp --test wardo_proof`
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 22.17s

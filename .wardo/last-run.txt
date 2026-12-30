@@ -1,5 +1,69 @@
-run 52711897336
+run 52720253323
 
+  Downloaded static_assertions v1.1.0
+   --> patches\whisper-rs-sys\build.rs:158:13
+   Compiling static_assertions v1.1.0
+   --> crates\wardocat-wardo\src\anim.rs:439:24
+   --> crates\wardocat-mcp\src\tools.rs:599:4
+wardo: textMaskSlide edits=41 sweep [4377, 4377, 5347, 5422, 5504, 5534, 5549, 5536]
+wardo: textSoftWipe edits=240 sweep [4377, 4377, 4926, 4981, 5079, 5394, 5501, 5595]
+wardo: radialLayout edits=2 before=6767 after=5255 5255 4811 bytes
+wardo: scatterLayout edits=2 before=6767 after=6601 6601 5533 bytes
+wardo: deckLayout edits=2 before=6767 after=8101 8101 6196 bytes
+wardo: lineBurst edits=144 before=6767 after=7163 7588 6811 bytes
+wardo: confetti edits=216 before=6767 after=15376 13971 6811 bytes
+wardo: sparkles edits=144 before=6767 after=12041 8836 6811 bytes
+wardo: gridBg edits=104 before=6767 after=23350 23350 6811 bytes
+wardo: blobsBg edits=94 before=6767 after=9462 9462 6811 bytes
+wardo: arrowDraw edits=43 before=6767 after=6887 6770 6811 bytes
+wardo: markAround edits=43 before=6767 after=9798 12043 6811 bytes
+wardo: shapeAnim edits=45 before=6767 after=9642 10070 6811 bytes
+wardo: waveLines edits=75 before=6767 after=6814 6818 6811 bytes
+wardo: liquidBlob edits=60 before=6767 after=21255 21149 6811 bytes
+wardo: grid drew ["radialLayout", "scatterLayout", "deckLayout", "lineBurst", "confetti", "sparkles", "gridBg", "blobsBg", "arrowDraw", "markAround", "shapeAnim", "waveLines", "liquidBlob"]
+wardo: looks batch 32 tools
+wardo: glow edits=1 79270 bytes -> 202449 bytes hash 20aba0c2c269a70e -> e691f2c62e1a534c changed=true chain=["concat.glow"]
+wardo: bloom edits=1 79270 bytes -> 170487 bytes hash 20aba0c2c269a70e -> 112a1092ba949a86 changed=true chain=["concat.bloom-pulse"]
+wardo: lensFlare edits=1 79270 bytes -> 116371 bytes hash 20aba0c2c269a70e -> 213b70e07a56761b changed=true chain=["concat.lens-flare"]
+wardo: reflection edits=1 79270 bytes -> 92790 bytes hash 20aba0c2c269a70e -> 0c7452c2102d8b69 changed=true chain=["concat.mirror"]
+wardo: mirror edits=1 79270 bytes -> 63496 bytes hash 20aba0c2c269a70e -> bb20c8a508734015 changed=true chain=["concat.mirror"]
+wardo: waterReflect edits=1 79270 bytes -> 51862 bytes hash 20aba0c2c269a70e -> 947d30f8b4b22cb5 changed=true chain=["concat.aquamarine"]
+wardo: gradientMap edits=1 79270 bytes -> 58158 bytes hash 20aba0c2c269a70e -> a49733e9bfa89ad3 changed=true chain=["concat.duotone"]
+wardo: colorGrade edits=1 79270 bytes -> 34348 bytes hash 20aba0c2c269a70e -> 0ca3a5efecf1f1cb changed=true chain=["concat.adjust"]
+wardo: colorPop edits=1 79270 bytes -> 69291 bytes hash 20aba0c2c269a70e -> 58a76471b0b9bed8 changed=true chain=["concat.vibrance"]
+wardo: filmGrain edits=1 79270 bytes -> 399921 bytes hash 20aba0c2c269a70e -> 0f344c52d53116c7 changed=true chain=["concat.film-grain"]
+wardo: posterize edits=1 79270 bytes -> 25236 bytes hash 20aba0c2c269a70e -> 23a98c35c88f81f5 changed=true chain=["concat.posterize"]
+wardo: vhs edits=1 79270 bytes -> 120401 bytes hash 20aba0c2c269a70e -> 0c9429cdaa9c00fc changed=true chain=["concat.vhs"]
+wardo: crt edits=1 79270 bytes -> 289287 bytes hash 20aba0c2c269a70e -> 3e35461cb6fb0267 changed=true chain=["concat.crt"]
+wardo: motionStreak edits=1 79270 bytes -> 199476 bytes hash 20aba0c2c269a70e -> d8225dc14956a42f changed=true chain=["concat.motion-blur"]
+wardo: zoomBurst edits=1 79270 bytes -> 180395 bytes hash 20aba0c2c269a70e -> 66e57d0da9c34374 changed=true chain=["concat.zoom-blur"]
+wardo: focusPull edits=1 79270 bytes -> 219022 bytes hash 20aba0c2c269a70e -> 28f3f8538628ffea changed=true chain=["concat.gaussian-blur"]
+wardo: ripple edits=1 79270 bytes -> 84345 bytes hash 20aba0c2c269a70e -> 2e1c43ae41d2815e changed=true chain=["concat.displace"]
+wardo: waveWarp edits=1 79270 bytes -> 87170 bytes hash 20aba0c2c269a70e -> a9a08fb15b521da8 changed=true chain=["concat.displace"]
+wardo: heatHaze edits=1 79270 bytes -> 78648 bytes hash 20aba0c2c269a70e -> 39b4ce063db63ec2 changed=true chain=["concat.mint-haze"]
+wardo: kaleido edits=1 79270 bytes -> 44158 bytes hash 20aba0c2c269a70e -> bb7330adac38f341 changed=true chain=["concat.kaleidoscope"]
+wardo: vignette edits=1 79270 bytes -> 131649 bytes hash 20aba0c2c269a70e -> 00ec1100dc806797 changed=true chain=["concat.vignette"]
+wardo: pixelate edits=1 79270 bytes -> 29313 bytes hash 20aba0c2c269a70e -> a38f438d66b39831 changed=true chain=["concat.pixelate"]
+wardo: fisheye edits=1 79270 bytes -> 92615 bytes hash 20aba0c2c269a70e -> 038cf472a312f42f changed=true chain=["concat.fisheye"]
+wardo: glitch edits=1 79270 bytes -> 82552 bytes hash 20aba0c2c269a70e -> 173e71de559a652d changed=true chain=["concat.glitch"]
+wardo: neon edits=1 79270 bytes -> 40710 bytes hash 20aba0c2c269a70e -> 95763f725a3445d7 changed=true chain=["concat.neon"]
+wardo: liquidGlass edits=24 79270 bytes -> 82491 bytes hash 20aba0c2c269a70e -> ae08f817f16b217c changed=true chain=[]
+wardo: tiltShift edits=1 79270 bytes -> 145817 bytes hash 20aba0c2c269a70e -> b67f8e6c5ba28ded changed=true chain=["concat.blur-frame"]
+wardo: hueCycle at 0.2/0.6/1.0 -> 61509 61425 55773 bytes, turns: true
+wardo: hueCycle edits=4 79270 bytes -> 55773 bytes hash 20aba0c2c269a70e -> 23ad31630a5ba455 changed=true chain=["concat.white-balance"]
+wardo: bulge edits=1 79270 bytes -> 88759 bytes hash 20aba0c2c269a70e -> f17eb0ef5deb4d10 changed=true chain=["concat.fisheye"]
+wardo: twirl edits=1 79270 bytes -> 79270 bytes hash 20aba0c2c269a70e -> 20aba0c2c269a70e changed=false chain=["wardocat.twirl"]
+wardo: polarWarp edits=1 79270 bytes -> 79270 bytes hash 20aba0c2c269a70e -> 20aba0c2c269a70e changed=false chain=["wardocat.polar-warp"]
+wardo: shine edits=1 79270 bytes -> 122259 bytes hash 20aba0c2c269a70e -> 979988ad1df050fc changed=true chain=["concat.light-leak"]
+wardo: changed ["glow", "bloom", "lensFlare", "reflection", "mirror", "waterReflect", "gradientMap", "colorGrade", "colorPop", "filmGrain", "posterize", "vhs", "crt", "motionStreak", "zoomBurst", "focusPull", "ripple", "waveWarp", "heatHaze", "kaleido", "vignette", "pixelate", "fisheye", "glitch", "neon", "liquidGlass", "tiltShift", "hueCycle", "bulge", "shine"]
+wardo: left the picture as it was ["twirl", "polarWarp"]
+wardo: glass edits=6 6310 bytes -> 12338 bytes
+wardo: chrome edits=6 6310 bytes -> 12619 bytes
+wardo: outline edits=2 6310 bytes -> 8441 bytes
+wardo: dashedBorder edits=2 6310 bytes -> 9551 bytes
+wardo: shadow edits=3 6310 bytes -> 6549 bytes
+wardo: castShadow edits=3 6310 bytes -> 7958 bytes
+wardo: longShadow edits=3 6310 bytes -> 6743 bytes
 wardo: contactShadow edits=3 6310 bytes -> 6510 bytes
 wardo: shade changed ["glass", "chrome", "outline", "dashedBorder", "shadow", "castShadow", "longShadow", "contactShadow"]
 wardo: shade left the picture as it was []
@@ -93,4 +157,4 @@ wardo: stabilize edits=1 smoothness 0.5, maxZoom 1.1, on the clip
 wardo: utility and audio proved ["lookLibrary", "selfCheck", "saveFrame", "socialSizes", "quickRender", "effectOrder", "toneGen", "soundDesigner", "audioFade", "audioSpeed", "audioReverse", "audioCrossfade", "stabilize"]
 test every_utility_and_audio_tool_changes_the_project ... ok
 
-test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 40.45s
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 39.52s

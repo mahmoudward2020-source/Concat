@@ -1,4 +1,4 @@
-run 52672474150
+run 52678283748
 
   Downloaded static_assertions v1.1.0
    --> patches\whisper-rs-sys\build.rs:158:13
@@ -16,7 +16,7 @@ wardo: bounce curve peaks at 0.52 of the settle, 1.201 past its rest
 wardo: bounce overshoot frame at 0.89s
 wardo: bounce edits=117 frames 4377 7196 9135 7843 bytes, asked null values {"distance":0.05,"preset":"من فوق","seconds":0.55}
 wardo: autoInOut edits=4 frames 11021 11308 11289 10589 bytes, asked null values {"distance":0.05,"preset":"من فوق","seconds":0.55}
-wardo: textPro edits=118 frames 4377 6645 8620 7805 bytes, asked null values {"distance":0.05,"offset":0.0,"preset":"من فوق","rangeEnd":1.0,"rangeStart":0.0,"seconds":0.55}
+wardo: textPro edits=54 frames 6518 8788 8670 7811 bytes, asked {"preset":"من فوق","rangeEnd":0.05,"rangeStart":0.0} values {"distance":0.05,"offset":0.0,"preset":"من فوق","rangeEnd":0.05,"rangeStart":0.0,"seconds":0.55}
 wardo: textWave edits=310 frames 8939 9054 9148 9019 bytes, asked null values {"amplitude":0.03,"rate":2.0,"seconds":0.55}
 wardo: cinematicTitle edits=115 frames 4377 5127 6157 8174 bytes, asked null values {"distance":0.05,"preset":"من فوق","seconds":0.55}
 wardo: textMaskSlide edits=121 frames 4377 5536 6505 6190 bytes, asked null values {"distance":0.05,"preset":"من فوق","seconds":0.55}
@@ -87,4 +87,4 @@ wardo: ui changed ["uiToggle", "uiProgress", "uiSlider", "uiToast", "uiLoader", 
 wardo: ui left the picture as it was []
 test every_ui_and_chart_tool_leaves_a_frame_before_and_after ... ok
 
-test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 17.81s
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 21.90s

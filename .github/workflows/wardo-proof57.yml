@@ -1,0 +1,290 @@
+name: Wardo proof v57 (Windows)
+
+# Compiles the tree with our patch laid over it and stops there: no build, no
+# installer, no end-to-end test. Same runner, same downloads and same
+# environment as .github/workflows/wardo-build.yml, so what passes here is
+# what the build's own check step sees.
+
+on:
+  workflow_dispatch:
+    inputs:
+      patch_url:
+        description: 'Optional: a zip of our patch files (leave empty for no patch)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: windows-2022
+    timeout-minutes: 90
+    env:
+      GGML_BACKEND_DL: 'ON'
+      GGML_VULKAN: 'ON'
+      GGML_CPU_ALL_VARIANTS: 'ON'
+      GGML_AVX2: 'OFF'
+      GGML_FMA: 'OFF'
+      GGML_F16C: 'OFF'
+      GGML_BMI2: 'OFF'
+    steps:
+      - uses: actions/checkout@v4
+
+      # ── our patch, over the source ────────────────────────────────────
+      # The patch travels as base64 chunks committed beside it, because the
+      # upload page refuses a binary that big. They are joined, decoded and
+      # unpacked here, in order.
+      - name: Our patch, from the chunks in the tree
+        if: inputs.patch_url != ''
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          # The base patch (the wardo crate and the app) is ci7; the delta on
+          # top of it is ci9. Each set is joined and unpacked in order.
+          foreach ($set in @("ci7", "ci51")) {
+            $parts = Get-ChildItem ".wardo/$set-*.b64" | Sort-Object Name
+            if (-not $parts) { throw "no $set chunks in .wardo" }
+            $b64 = ($parts | ForEach-Object { (Get-Content $_.FullName -Raw) -replace "\s", "" }) -join ""
+            [IO.File]::WriteAllBytes("$PWD\patch-$set.zip", [Convert]::FromBase64String($b64))
+            Expand-Archive "patch-$set.zip" -DestinationPath . -Force
+            "patch chunks $set : " + $parts.Count
+          }
+
+      # Two files the patch could not carry: put them where they belong.
+      - name: The two files the patch left out
+        if: inputs.patch_url != ''
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          if (Test-Path .wardo/extra/Cargo.lock) { Copy-Item .wardo/extra/Cargo.lock ./Cargo.lock -Force }
+          Copy-Item .wardo/extra/wardo.slint src/crates/concat/ui/dialogs/wardo.slint -Force
+          "extras: " + ((Get-ChildItem .wardo/extra | Measure-Object).Count)
+          "extras in place"
+
+      # The rename pass: the patch carries a script that renames the tree.
+      - name: The rename pass
+        if: inputs.patch_url != ''
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          if (Test-Path .wardo/rename.py) { python .wardo/rename.py }
+
+      # Files the rename moved but did not change: moved from where they are.
+      - name: Files the patch moves whole
+        if: inputs.patch_url != ''
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          if (Test-Path .wardo/move.txt) {
+            $n = 0
+            Get-Content .wardo/move.txt | Where-Object { $_ } | ForEach-Object {
+              $from, $to = $_ -split "`t"
+              if ((Test-Path $from) -and -not (Test-Path $to)) {
+                New-Item -ItemType Directory -Force -Path (Split-Path $to) | Out-Null
+                Move-Item $from $to -Force
+                $n++
+              }
+            }
+            "moved: $n"
+          }
+
+      # Files the rename moved but did not change: copied from where they are.
+      - name: Files the patch moves whole
+        if: inputs.patch_url != ''
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          if (Test-Path .wardo/copy.txt) {
+            Get-Content .wardo/copy.txt | Where-Object { $_ } | ForEach-Object {
+              $from, $to = $_ -split "`t"
+              if ((Test-Path $from) -and -not (Test-Path $to)) {
+                New-Item -ItemType Directory -Force -Path (Split-Path $to) | Out-Null
+                Copy-Item $from $to -Force
+              }
+            }
+            "copied: " + ((Get-Content .wardo/copy.txt | Measure-Object -Line).Lines)
+          }
+
+      # A rename retires paths: the old ones go before anything is built.
+      - name: Paths the patch retires
+        if: inputs.patch_url != ''
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          if (Test-Path .wardo/delete.txt) {
+            Get-Content .wardo/delete.txt | Where-Object { $_ -and (Test-Path $_) } | ForEach-Object { Remove-Item -Recurse -Force $_ }
+            "removed: " + ((Get-Content .wardo/delete.txt | Measure-Object -Line).Lines)
+          }
+
+      # ── toolchain, exactly as the build does it ───────────────────────
+      - name: The pinned toolchain
+        id: toolchain
+        shell: bash
+        run: echo "channel=$(sed -n 's/^channel = "\(.*\)"/\1/p' src/rust-toolchain.toml)" >> "$GITHUB_OUTPUT"
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: ${{ steps.toolchain.outputs.channel }}
+
+      # ── FFmpeg dev libraries and LLVM ─────────────────────────────────
+      - name: FFmpeg development libraries and LLVM (Windows)
+        timeout-minutes: 15
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $bash = "$env:ProgramFiles\Git\bin\bash.exe"
+          & $bash scripts/ci/fetch.sh "llvm-win64" llvm.exe
+          if ($LASTEXITCODE -ne 0) { throw "the LLVM download failed" }
+          Start-Process -Wait -FilePath .\llvm.exe -ArgumentList "/S", "/D=C:\llvm"
+          if (-not (Test-Path C:\llvm\bin\libclang.dll)) { throw "LLVM did not install to C:\llvm" }
+          Remove-Item llvm.exe -ErrorAction SilentlyContinue
+          "C:\llvm\bin" | Out-File -FilePath $env:GITHUB_PATH -Append
+          "LIBCLANG_PATH=C:\llvm\bin" | Out-File -FilePath $env:GITHUB_ENV -Append
+          & $bash scripts/ci/fetch.sh "ffmpeg-win64" ffmpeg-win.zip
+          if ($LASTEXITCODE -ne 0) { throw "the FFmpeg download failed" }
+          Expand-Archive ffmpeg-win.zip -DestinationPath ffdl
+          $dir = (Get-ChildItem ffdl -Directory | Select-Object -First 1).FullName
+          "FFMPEG_DIR=$dir" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "$dir\bin" | Out-File -FilePath $env:GITHUB_PATH -Append
+
+      # ── Vulkan SDK: whisper's Vulkan backend ──────────────────────────
+      - name: Vulkan SDK (Windows)
+        timeout-minutes: 15
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          & "$env:ProgramFiles\Git\bin\bash.exe" scripts/ci/fetch.sh vulkan-sdk-win64 vulkan-sdk.exe
+          if ($LASTEXITCODE -ne 0) { throw "the Vulkan SDK download failed" }
+          Start-Process -Wait -FilePath .\vulkan-sdk.exe -ArgumentList "--root", "C:\VulkanSDK", "--accept-licenses", "--default-answer", "--confirm-command", "install"
+          if (-not (Test-Path C:\VulkanSDK\Bin\glslc.exe)) { throw "the Vulkan SDK did not install to C:\VulkanSDK" }
+          if (-not (Test-Path C:\VulkanSDK\Lib\vulkan-1.lib)) { throw "the Vulkan SDK has no vulkan-1.lib" }
+          Remove-Item vulkan-sdk.exe -ErrorAction SilentlyContinue
+          "VULKAN_SDK=C:\VulkanSDK" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "C:\VulkanSDK\Bin" | Out-File -FilePath $env:GITHUB_PATH -Append
+
+      # ── ONNX Runtime ──────────────────────────────────────────────────
+      - name: ONNX Runtime (Windows)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          & "$env:ProgramFiles\Git\bin\bash.exe" scripts/ci/onnxruntime.sh "win-x64"
+          if ($LASTEXITCODE -ne 0) { throw "the ONNX Runtime download failed" }
+          $dir = "$PWD\onnxruntime-win-x64-1.28.0"
+          if (-not (Test-Path "$dir\lib\onnxruntime.lib")) { throw "$dir\lib\onnxruntime.lib is not there" }
+          if (-not (Test-Path "$dir\lib\onnxruntime.dll")) { throw "$dir\lib\onnxruntime.dll is not there" }
+          "ORT_LIB_LOCATION=$dir\lib" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "ORT_PREFER_DYNAMIC_LINK=1" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "ORT_DIR=$dir" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "$dir\lib" | Out-File -FilePath $env:GITHUB_PATH -Append
+
+      - name: A short path to target (Windows)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          New-Item -ItemType Directory -Force src\target | Out-Null
+          subst T: "$PWD\src\target"
+          if (-not (Test-Path T:\)) { throw "subst did not map T: to src\target" }
+          "CARGO_TARGET_DIR=T:\" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      # ── the proof: a frame before and after, for every tool ───────────
+      # A picture with contrast in it: a flat card shows very little of a
+      # look, so the proof puts a moving test pattern on the timeline.
+      - name: A picture to look at (Windows)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $dir = Join-Path $PWD "proof-src"
+          New-Item -ItemType Directory -Force -Path $dir | Out-Null
+          & ffmpeg -y -f lavfi -i "testsrc2=size=540x960:rate=30:duration=3" -f lavfi -i "sine=frequency=440:duration=2" -c:v mpeg4 -q:v 3 -pix_fmt yuv420p -c:a aac -shortest "$dir\source.mp4" 2>&1 | Select-Object -Last 5
+          if (-not (Test-Path "$dir\source.mp4")) { throw "ffmpeg made no picture" }
+          "WARDO_PROOF_SOURCE=$dir\source.mp4" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "the picture: " + (Get-Item "$dir\source.mp4").Length
+
+      - name: Render the frames
+        timeout-minutes: 25
+        shell: pwsh
+        working-directory: src
+        run: |
+          # No batch filter: every family runs, so a family that runs nothing
+          # cannot hide behind a green tick.
+          $ErrorActionPreference = "Continue"
+          $env:WARDO_PROOF_DIR = "$PWD\..\proof"
+          New-Item -ItemType Directory -Force -Path $env:WARDO_PROOF_DIR | Out-Null
+          cargo test --profile app -p wardocat-mcp --test wardo_proof --target x86_64-pc-windows-msvc -- --nocapture --test-threads=1 2>&1 | Tee-Object -FilePath proof.log
+          Get-ChildItem $env:WARDO_PROOF_DIR -ErrorAction SilentlyContinue | Measure-Object | Select-Object Count
+
+      # A failed run has to say why in a place that can be read without the
+      # log: the summary on the run page, and a file in the repo itself.
+      - name: What the run said
+        if: always()
+        shell: pwsh
+        run: |
+          $log = "src/proof.log"
+          if (Test-Path $log) {
+            # The compiler's own lines, wherever they are in the log: the
+            # build scripts print thousands of lines after them.
+            # Every proof line is kept: the families run in order and the
+            # ones that run first are the ones a tail would cut.
+            # The proof's own lines are never cut: they are the evidence.
+            $proof = Select-String -Path $log -Pattern '^wardo: ', 'the line ', 'the curve ' |
+              ForEach-Object { $_.Line }
+            # The compiler's lines are capped: a build prints thousands.
+            $noise = Select-String -Path $log -Pattern '^error', '^\s*-->', 'panicked at', 'assertion', 'these motion tools', 'these tools move' |
+              Select-Object -Last 60 | ForEach-Object { $_.Line }
+            $faults = @($proof) + @($noise)
+            $tail = @($faults) + @(Get-Content $log -Tail 15)
+            "## The proof lines" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
+            "``````" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
+            $tail | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
+            "``````" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
+            $body = "run $env:GITHUB_RUN_ID`n`n" + ($tail -join "`n")
+            New-Item -ItemType Directory -Force -Path ".wardo" | Out-Null
+            [IO.File]::WriteAllText("$PWD\.wardo\last-run.txt", $body)
+          } else {
+            "no proof.log: the render step never started" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
+            [IO.File]::WriteAllText("$PWD\.wardo\last-run.txt", "run $env:GITHUB_RUN_ID`n`nno proof.log")
+          }
+          git config user.name "wardo-ci"
+          git config user.email "wardo-ci@users.noreply.github.com"
+          git add .wardo/last-run.txt
+          git commit -m "what the run said: $env:GITHUB_RUN_ID" | Out-Null
+          git push | Out-Null
+
+      - name: The frames, as a build artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wardo-proof-frames
+          path: proof/*.png
+          if-no-files-found: warn
+
+      - name: The frames, on a prerelease
+        if: always()
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = "wardo-proof-looks"
+          $ErrorActionPreference = "Continue"
+          gh release view $tag --repo "${{ github.repository }}" 2>$null | Out-Null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $tag --repo "${{ github.repository }}" --prerelease --title "Wardo proof frames" --notes "Before and after frames, rendered from the real build."
+          }
+          $frames = Get-ChildItem proof\*.png -ErrorAction SilentlyContinue
+          if ($frames) {
+            foreach ($frame in $frames) { gh release upload $tag $frame.FullName --repo "${{ github.repository }}" --clobber }
+            "uploaded: " + $frames.Count
+          } else { "no frames to upload" }
+
+      - name: The proof log to the summary
+        if: always()
+        shell: bash
+        run: |
+          if [ -f src/proof.log ]; then
+            {
+              echo '```'
+              tail -c 60000 src/proof.log
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi

@@ -1,4 +1,4 @@
-run 52762004994
+run 52771792008
 
 wardo: textMaskSlide edits=41 sweep [4377, 4377, 5347, 5422, 5504, 5534, 5549, 5536]
 wardo: textSoftWipe edits=240 sweep [4377, 4377, 4926, 4981, 5079, 5394, 5501, 5595]
@@ -47,6 +47,21 @@ wardo: tiltShift edits=1 79270 bytes -> 145817 bytes hash 20aba0c2c269a70e -> b6
 wardo: hueCycle at 0.2/0.6/1.0 -> 61509 61425 55773 bytes, turns: true
 wardo: hueCycle edits=4 79270 bytes -> 55773 bytes hash 20aba0c2c269a70e -> 23ad31630a5ba455 changed=true chain=["concat.white-balance"]
 wardo: bulge edits=1 79270 bytes -> 88759 bytes hash 20aba0c2c269a70e -> f17eb0ef5deb4d10 changed=true chain=["concat.fisheye"]
+wardo: twirl edits=1 79270 bytes -> 79270 bytes hash 20aba0c2c269a70e -> 20aba0c2c269a70e changed=false chain=["wardocat.twirl"]
+wardo: polarWarp edits=1 79270 bytes -> 79270 bytes hash 20aba0c2c269a70e -> 20aba0c2c269a70e changed=false chain=["wardocat.polar-warp"]
+wardo: shine edits=1 79270 bytes -> 122259 bytes hash 20aba0c2c269a70e -> 979988ad1df050fc changed=true chain=["concat.light-leak"]
+wardo: changed ["glow", "bloom", "lensFlare", "reflection", "mirror", "waterReflect", "gradientMap", "colorGrade", "colorPop", "filmGrain", "posterize", "vhs", "crt", "motionStreak", "zoomBurst", "focusPull", "ripple", "waveWarp", "heatHaze", "kaleido", "vignette", "pixelate", "fisheye", "glitch", "neon", "liquidGlass", "tiltShift", "hueCycle", "bulge", "shine"]
+wardo: left the picture as it was ["twirl", "polarWarp"]
+wardo: glass edits=6 6310 bytes -> 12338 bytes
+wardo: chrome edits=6 6310 bytes -> 12619 bytes
+wardo: outline edits=2 6310 bytes -> 8441 bytes
+wardo: dashedBorder edits=2 6310 bytes -> 9551 bytes
+wardo: shadow edits=3 6310 bytes -> 6549 bytes
+wardo: castShadow edits=3 6310 bytes -> 7958 bytes
+wardo: longShadow edits=3 6310 bytes -> 6743 bytes
+wardo: contactShadow edits=3 6310 bytes -> 6510 bytes
+wardo: shade changed ["glass", "chrome", "outline", "dashedBorder", "shadow", "castShadow", "longShadow", "contactShadow"]
+wardo: shade left the picture as it was []
 wardo: uiSequence edits=118 frames 4377 6645 7995 8018 bytes, asked null values {"distance":0.04,"seconds":0.4,"stagger":0.08}
 wardo: bounce curve peaks at 0.52 of the settle, 1.201 past its rest
 wardo: bounce overshoot frame at 0.89s
@@ -129,8 +144,12 @@ wardo: utility and audio proved ["lookLibrary", "selfCheck", "saveFrame", "socia
    Compiling static_assertions v1.1.0
    --> crates\wardocat-wardo\src\anim.rs:439:24
    --> crates\wardocat-mcp\src\tools.rs:599:4
-thread 'every_look_leaves_a_frame_before_and_after' (7432) panicked at crates\wardocat-mcp\tests\wardo_proof.rs:640:9:
-error: test failed, to rerun pass `-p wardocat-mcp --test wardo_proof`
+wardo: socialSizes edits=1 frame set to 1080x1920
+wardo: quickRender edits=1 render=683353 bytes at 720p
+wardo: effectOrder edits=1 2 looks reordered
+wardo: toneGen edits=4 sound=88244 bytes, kind="tone"
+wardo: soundDesigner edits=4 sound=70604 bytes, kind="beep"
+wardo: audioFade edits=1 fade 0.5 in, 0.5 out
 wardo: audioSpeed edits=1 speed 1.5
 wardo: audioReverse edits=3 reversed=41080 bytes, media="m10"
 wardo: audioCrossfade edits=2 crossed with c8 over 0.6s
@@ -138,11 +157,4 @@ wardo: stabilize edits=1 smoothness 0.5, maxZoom 1.1, on the clip
 wardo: utility and audio proved ["lookLibrary", "selfCheck", "saveFrame", "socialSizes", "quickRender", "effectOrder", "toneGen", "soundDesigner", "audioFade", "audioSpeed", "audioReverse", "audioCrossfade", "stabilize"]
 test every_utility_and_audio_tool_changes_the_project ... ok
 
-failures:
-
-failures:
-    every_look_leaves_a_frame_before_and_after
-
-test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 34.99s
-
-error: test failed, to rerun pass `-p wardocat-mcp --test wardo_proof`
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 36.13s

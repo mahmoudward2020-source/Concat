@@ -1,7 +1,7 @@
-run 52704156874
+run 52711897336
 
-wardo: left the picture as it was []
-wardo: shade changed []
+wardo: contactShadow edits=3 6310 bytes -> 6510 bytes
+wardo: shade changed ["glass", "chrome", "outline", "dashedBorder", "shadow", "castShadow", "longShadow", "contactShadow"]
 wardo: shade left the picture as it was []
 wardo: uiSequence edits=118 frames 4377 6645 7995 8018 bytes, asked null values {"distance":0.04,"seconds":0.4,"stagger":0.08}
 wardo: bounce curve peaks at 0.52 of the settle, 1.201 past its rest
@@ -93,4 +93,4 @@ wardo: stabilize edits=1 smoothness 0.5, maxZoom 1.1, on the clip
 wardo: utility and audio proved ["lookLibrary", "selfCheck", "saveFrame", "socialSizes", "quickRender", "effectOrder", "toneGen", "soundDesigner", "audioFade", "audioSpeed", "audioReverse", "audioCrossfade", "stabilize"]
 test every_utility_and_audio_tool_changes_the_project ... ok
 
-test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 29.78s
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 40.45s

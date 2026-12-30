@@ -1,4 +1,4 @@
-run 52771792008
+run 52781360827
 
 wardo: textMaskSlide edits=41 sweep [4377, 4377, 5347, 5422, 5504, 5534, 5549, 5536]
 wardo: textSoftWipe edits=240 sweep [4377, 4377, 4926, 4981, 5079, 5394, 5501, 5595]
@@ -47,7 +47,15 @@ wardo: tiltShift edits=1 79270 bytes -> 145817 bytes hash 20aba0c2c269a70e -> b6
 wardo: hueCycle at 0.2/0.6/1.0 -> 61509 61425 55773 bytes, turns: true
 wardo: hueCycle edits=4 79270 bytes -> 55773 bytes hash 20aba0c2c269a70e -> 23ad31630a5ba455 changed=true chain=["concat.white-balance"]
 wardo: bulge edits=1 79270 bytes -> 88759 bytes hash 20aba0c2c269a70e -> f17eb0ef5deb4d10 changed=true chain=["concat.fisheye"]
+wardo: wardo_tool_apply refused: [Object {"text": String("invalid arguments: `seconds` is how long the clip runs, and is needed (code: invalid)"), "type": String("text")}]
+wardo: catalogue near twirl: the library refused
+wardo: twirl answer {"clipId":"c8","edits":1,"keys":0,"package":"wardocat.twirl","params":{"angle":60.0},"stacked":1,"tool":"twirl","values":{}}
+wardo: twirl preview answer {"height":480,"path":"C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\wardo-proof-4624\\twirl-diag.png","width":270}
 wardo: twirl edits=1 79270 bytes -> 79270 bytes hash 20aba0c2c269a70e -> 20aba0c2c269a70e changed=false chain=["wardocat.twirl"]
+wardo: wardo_tool_apply refused: [Object {"text": String("invalid arguments: `seconds` is how long the clip runs, and is needed (code: invalid)"), "type": String("text")}]
+wardo: catalogue near polarWarp: the library refused
+wardo: polarWarp answer {"clipId":"c8","edits":1,"keys":0,"package":"wardocat.polar-warp","params":{"amount":70.0},"stacked":1,"tool":"polarWarp","values":{}}
+wardo: polarWarp preview answer {"height":480,"path":"C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\wardo-proof-4624\\polarWarp-diag.png","width":270}
 wardo: polarWarp edits=1 79270 bytes -> 79270 bytes hash 20aba0c2c269a70e -> 20aba0c2c269a70e changed=false chain=["wardocat.polar-warp"]
 wardo: shine edits=1 79270 bytes -> 122259 bytes hash 20aba0c2c269a70e -> 979988ad1df050fc changed=true chain=["concat.light-leak"]
 wardo: changed ["glow", "bloom", "lensFlare", "reflection", "mirror", "waterReflect", "gradientMap", "colorGrade", "colorPop", "filmGrain", "posterize", "vhs", "crt", "motionStreak", "zoomBurst", "focusPull", "ripple", "waveWarp", "heatHaze", "kaleido", "vignette", "pixelate", "fisheye", "glitch", "neon", "liquidGlass", "tiltShift", "hueCycle", "bulge", "shine"]
@@ -157,4 +165,4 @@ wardo: stabilize edits=1 smoothness 0.5, maxZoom 1.1, on the clip
 wardo: utility and audio proved ["lookLibrary", "selfCheck", "saveFrame", "socialSizes", "quickRender", "effectOrder", "toneGen", "soundDesigner", "audioFade", "audioSpeed", "audioReverse", "audioCrossfade", "stabilize"]
 test every_utility_and_audio_tool_changes_the_project ... ok
 
-test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 36.13s
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 36.27s

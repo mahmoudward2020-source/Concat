@@ -1,10 +1,12 @@
-run 52649070752
+run 52655789478
 
   Downloaded static_assertions v1.1.0
    --> patches\whisper-rs-sys\build.rs:158:13
    Compiling static_assertions v1.1.0
    --> crates\wardocat-wardo\src\anim.rs:439:24
    --> crates\wardocat-mcp\src\tools.rs:599:4
+wardo: textMaskSlide edits=41 sweep [4377, 4377, 5347, 5422, 5504, 5534, 5549, 5536]
+wardo: textSoftWipe edits=240 sweep [4377, 4377, 4926, 4981, 5079, 5394, 5501, 5595]
 wardo: changed []
 wardo: left the picture as it was []
 wardo: shade changed []
@@ -74,4 +76,4 @@ wardo: ui changed ["uiToggle", "uiProgress", "uiSlider", "uiToast", "uiLoader", 
 wardo: ui left the picture as it was []
 test every_ui_and_chart_tool_leaves_a_frame_before_and_after ... ok
 
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 22.17s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 23.82s

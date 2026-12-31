@@ -1,84 +1,166 @@
-run 52896211651
+run 52896857924
 
 == src\check.log ==
-[1m[92m  Downloaded[0m bit-set v0.8.0
-[1m[92m  Downloaded[0m askama v0.16.1
-[1m[92m  Downloaded[0m litrs v1.0.0
-[1m[92m  Downloaded[0m khronos-egl v6.0.0
-[1m[92m  Downloaded[0m imagesize v0.15.0
-[1m[92m  Downloaded[0m icu_decimal_data v2.3.0
-[1m[92m  Downloaded[0m i-slint-core-macros v1.19.1
-[1m[92m  Downloaded[0m half v2.7.1
-[1m[92m  Downloaded[0m glutin-winit v0.5.0
-[1m[92m  Downloaded[0m gl_generator v0.14.0
-[1m[92m  Downloaded[0m generic-array v0.14.7
-[1m[92m  Downloaded[0m fs_extra v1.3.0
-[1m[92m  Downloaded[0m form_urlencoded v1.2.2
-[1m[92m  Downloaded[0m font-types v0.12.4
-[1m[92m  Downloaded[0m float-cmp v0.9.0
-[1m[92m  Downloaded[0m derive_builder v0.20.2
-[1m[92m  Downloaded[0m dasp_sample v0.11.0
-[1m[92m  Downloaded[0m darling v0.20.11
-[1m[92m  Downloaded[0m crypto-common v0.1.7
-[1m[92m  Downloaded[0m countme v3.0.1
-[1m[92m  Downloaded[0m convert_case v0.10.0
-[1m[92m  Downloaded[0m const-field-offset-macro v0.2.1
-[1m[92m  Downloaded[0m const-field-offset v0.2.1
-[1m[92m  Downloaded[0m clru v0.6.3
-[1m[92m  Downloaded[0m cfg-if v1.0.4
-[1m[92m  Downloaded[0m cexpr v0.6.0
-[1m[92m  Downloaded[0m cargo-platform v0.3.3
-[1m[92m  Downloaded[0m byteorder v1.5.0
-[1m[92m  Downloaded[0m block-buffer v0.10.4
-[1m[92m  Downloaded[0m bit-set v0.10.0
-[1m[92m  Downloaded[0m allocator-api2 v0.2.21
-[1m[92m  Downloaded[0m accesskit_windows v0.35.2
-[1m[92m  Downloaded[0m is_terminal_polyfill v1.70.2
-[1m[92m  Downloaded[0m imgref v1.12.3
-[1m[92m  Downloaded[0m idna_adapter v1.2.2
-[1m[92m  Downloaded[0m icu_locale_fallback v2.3.0
-[1m[92m  Downloaded[0m icu_decimal v2.3.0
-[1m[92m  Downloaded[0m heck v0.5.0
-[1m[92m  Downloaded[0m glutin_egl_sys v0.7.1
-[1m[92m  Downloaded[0m foldhash v0.2.0
-[1m[92m  Downloaded[0m filetime v0.2.29
-[1m[92m  Downloaded[0m field-offset v0.3.6
-[1m[92m  Downloaded[0m ffmpeg-sys-the-third v6.0.0+ffmpeg-9.0
-[1m[92m  Downloaded[0m crossbeam-utils v0.8.22
-[1m[92m  Downloaded[0m crc32fast v1.5.1
-[1m[92m  Downloaded[0m cpufeatures v0.2.17
-[1m[92m  Downloaded[0m codespan-reporting v0.13.1
-[1m[92m  Downloaded[0m clap_lex v1.1.0
-[1m[92m  Downloaded[0m borsh-derive v1.8.1
-[1m[92m  Downloaded[0m base64 v0.23.1
-[1m[92m  Downloaded[0m anstyle-query v1.1.5
-[1m[92m  Downloaded[0m annotate-snippets v0.12.16
-[1m[92m  Downloaded[0m aho-corasick v1.1.5
-[1m[92m  Downloaded[0m ahash v0.8.12
-[1m[92m  Downloaded[0m libloading v0.8.9
-[1m[92m  Downloaded[0m lazy_static v1.5.0
-[1m[92m  Downloaded[0m itoa v1.0.18
-[1m[92m  Downloaded[0m ident_case v1.0.1
-[1m[92m  Downloaded[0m icu_locale_fallback_data v2.3.0
-[1m[92m  Downloaded[0m hmac-sha256 v1.1.14
-[1m[92m  Downloaded[0m fs-err v3.3.2
-[1m[92m  Downloaded[0m equivalent v1.0.2
-[1m[92m  Downloaded[0m either v1.18.0
-[1m[92m  Downloaded[0m dyn-clone v1.0.20
-[1m[92m  Downloaded[0m document-features v0.2.12
-[1m[92m  Downloaded[0m displaydoc v0.2.7
-[1m[92m  Downloaded[0m anstream v1.0.0
-[1m[92m  Downloaded[0m accesskit v0.25.2
-[1m[92m  Downloaded[0m glutin_wgl_sys v0.6.1
-[1m[92m  Downloaded[0m error-code v3.4.0
-[1m[92m  Downloaded[0m base64 v0.22.1
-[1m[92m  Downloaded[0m base64 v0.13.1
-[1m[92m  Downloaded[0m autocfg v1.5.1
-[1m[92m  Downloaded[0m accesskit_winit v0.34.2
-[1m[92m  Downloaded[0m accesskit_consumer v0.39.2
-[1m[92m  Downloaded[0m basic-toml v0.1.10
-[1m[92m  Downloaded[0m base64ct v1.8.3
-[1m[92m  Downloaded[0m adler2 v2.0.1
-[1m[92m  Downloaded[0m windows v0.62.2
-[1m[91merror[0m: package ID specification `concat` did not match any packages
+[1m[92m    Checking[0m unicode_categories v0.1.1
+[1m[92m   Compiling[0m smol_str v0.3.6
+[1m[92m   Compiling[0m typed-index-collections v3.5.0
+[1m[92m    Checking[0m slab v0.4.12
+[1m[92m    Checking[0m dpi v0.1.2
+[1m[92m    Checking[0m pin-weak v1.1.0
+[1m[92m   Compiling[0m by_address v1.2.1
+[1m[92m    Checking[0m sys-locale v0.3.2
+[1m[92m   Compiling[0m pin-utils v0.1.0
+[1m[92m    Checking[0m i-slint-core v1.19.1
+[1m[92m   Compiling[0m spin_on v0.1.1
+[1m[92m    Checking[0m tokenizers v0.23.2
+[1m[92m    Checking[0m wardocat-host v0.2.16 (D:\a\Concat\Concat\src\crates\wardocat-host)
+[1m[92m    Checking[0m realfft v3.5.1
+[1m[92m    Checking[0m wardocat-infer v0.2.16 (D:\a\Concat\Concat\src\crates\wardocat-infer)
+[1m[92m    Checking[0m accesskit_consumer v0.39.2
+[1m[92m   Compiling[0m i-slint-renderer-skia v1.19.1 (D:\a\Concat\Concat\src\patches\i-slint-renderer-skia)
+[1m[92m    Checking[0m error-code v3.4.0
+[1m[92m    Checking[0m smol_str v0.2.2
+[1m[92m    Checking[0m cursor-icon v1.2.0
+[1m[92m   Compiling[0m muda v0.21.2
+[1m[92m    Checking[0m clipboard-win v5.4.1
+[1m[92m    Checking[0m accesskit_windows v0.35.2
+[1m[92m    Checking[0m skia-safe v0.157.0
+[1m[92m    Checking[0m windows-sys v0.59.0
+[1m[92m    Checking[0m crossbeam-channel v0.5.16
+[1m[92m    Checking[0m softbuffer v0.4.8
+[1m[92m   Compiling[0m i-slint-backend-winit v1.19.1
+[1m[92m    Checking[0m keyboard-types v0.8.3
+[1m[92m    Checking[0m glow v0.18.0
+[1m[92m    Checking[0m scoped-tls-hkt v0.1.5
+[1m[92m    Checking[0m arboard v3.6.1
+[1m[92m    Checking[0m accesskit_winit v0.34.2
+[1m[92m    Checking[0m i-slint-renderer-software v1.19.1
+[1m[92m   Compiling[0m i-slint-backend-selector v1.19.1
+[1m[92m    Checking[0m webbrowser v1.2.4
+[1m[92m    Checking[0m imgref v1.12.3
+[1m[92m   Compiling[0m slint-build v1.19.1
+[1m[92m   Compiling[0m winresource v0.1.31
+[1m[92m    Checking[0m option-ext v0.2.0
+[1m[92m   Compiling[0m rfd v0.17.2
+[1m[92m    Checking[0m dirs-sys v0.5.0
+[1m[92m    Checking[0m wardocat-wardo v0.2.16 (D:\a\Concat\Concat\src\crates\wardocat-wardo)
+crates\wardocat-wardo\src\anim.rs:439:24: [1m[93mwarning[0m: unused variable: `at`: help: if this is intentional, prefix it with an underscore: `_at`
+[1m[93mwarning[0m: `wardocat-wardo` (lib) generated 1 warning (run `cargo fix --lib -p wardocat-wardo` to apply 1 suggestion)
+[1m[92m    Checking[0m normpath v1.5.1
+[1m[92m    Checking[0m opener v0.8.5
+[1m[92m    Checking[0m dirs v6.0.0
+[1m[92m    Checking[0m wardocat-speech v0.2.16 (D:\a\Concat\Concat\src\crates\wardocat-speech)
+[1m[92m    Checking[0m wardocat-api v0.2.16 (D:\a\Concat\Concat\src\crates\wardocat-api)
+[1m[92m    Checking[0m wardocat-footage v0.2.16 (D:\a\Concat\Concat\src\crates\wardocat-footage)
+[1m[92m   Compiling[0m wardocat v0.2.16 (D:\a\Concat\Concat\src\crates\wardocat)
+[1m[92m   Compiling[0m slint-macros v1.19.1
+[1m[92m    Checking[0m wardocat-server v0.2.16 (D:\a\Concat\Concat\src\crates\wardocat-server)
+[1m[92m    Checking[0m wardocat-mcp v0.2.16 (D:\a\Concat\Concat\src\crates\wardocat-mcp)
+crates\wardocat-mcp\src\tools.rs:599:4: [1m[93mwarning[0m: function `preset_of` is never used
+[1m[93mwarning[0m: `wardocat-mcp` (lib) generated 1 warning
+[1m[92m    Checking[0m slint v1.19.1
+[1m[93mwarning[0m: wardocat@0.2.16: The property 'viewport-height' has been deprecated: Please use 'content-height' instead
+[1m[93mwarning[0m: wardocat@0.2.16:     --> D:\a\Concat\Concat\src\crates\wardocat\ui\primitives\modal.slint:248:17
+[1m[93mwarning[0m: wardocat@0.2.16:      |
+[1m[93mwarning[0m: wardocat@0.2.16:  248 |                 viewport-height: Math.max(self.height, content.preferred-height);
+[1m[93mwarning[0m: wardocat@0.2.16:      |                 ^^^^^^^^^^^^^^^
+[1m[93mwarning[0m: wardocat@0.2.16:      |
+[1m[93mwarning[0m: wardocat@0.2.16: The property 'viewport-height' has been deprecated: Please use 'content-height' instead
+[1m[93mwarning[0m: wardocat@0.2.16:     --> D:\a\Concat\Concat\src\crates\wardocat\ui\primitives\modal.slint:252:38
+[1m[93mwarning[0m: wardocat@0.2.16:      |
+[1m[93mwarning[0m: wardocat@0.2.16:  252 |                     height: scroller.viewport-height;
+[1m[93mwarning[0m: wardocat@0.2.16:      |                                      ^^^^^^^^^^^^^^^
+[1m[93mwarning[0m: wardocat@0.2.16: Component is neither used nor exported
+[1m[93mwarning[0m: wardocat@0.2.16:     --> D:\a\Concat\Concat\src\crates\wardocat\ui\start.slint:1367:1
+[1m[93mwarning[0m: wardocat@0.2.16:      |
+[1m[93mwarning[0m: wardocat@0.2.16: 1367 | / component TextLink inherits Pressable {
+[1m[93mwarning[0m: wardocat@0.2.16: 1368 | |     in property <string> text;
+[1m[93mwarning[0m: wardocat@0.2.16: 1369 | |
+[1m[93mwarning[0m: wardocat@0.2.16: 1370 | |     label: root.text;
+[1m[93mwarning[0m: wardocat@0.2.16: ...    |
+[1m[93mwarning[0m: wardocat@0.2.16: 1395 | | }
+[1m[93mwarning[0m: wardocat@0.2.16:      | |_^
+[1m[92m    Finished[0m `app` profile [optimized] target(s) in 20m 02s
+
+== src\build.log ==
+[1m[92m   Compiling[0m error-code v3.4.0
+[1m[92m   Compiling[0m cursor-icon v1.2.0
+[1m[92m   Compiling[0m smol_str v0.2.2
+[1m[92m   Compiling[0m pin-utils v0.1.0
+[1m[92m   Compiling[0m spin_on v0.1.1
+[1m[92m   Compiling[0m winit v0.30.13
+[1m[92m   Compiling[0m clipboard-win v5.4.1
+[1m[92m   Compiling[0m accesskit_windows v0.35.2
+[1m[92m   Compiling[0m wardocat-speech v0.2.16 (D:\a\Concat\Concat\src\crates\wardocat-speech)
+[1m[92m   Compiling[0m glutin v0.32.3
+[1m[92m   Compiling[0m skia-safe v0.157.0
+[1m[92m   Compiling[0m windows-sys v0.59.0
+[1m[92m   Compiling[0m crossbeam-channel v0.5.16
+[1m[92m   Compiling[0m softbuffer v0.4.8
+[1m[92m   Compiling[0m keyboard-types v0.8.3
+[1m[92m   Compiling[0m scoped-tls-hkt v0.1.5
+[1m[92m   Compiling[0m glow v0.18.0
+[1m[92m   Compiling[0m muda v0.21.2
+[1m[92m   Compiling[0m i-slint-renderer-skia v1.19.1 (D:\a\Concat\Concat\src\patches\i-slint-renderer-skia)
+[1m[92m   Compiling[0m arboard v3.6.1
+[1m[92m   Compiling[0m accesskit_winit v0.34.2
+[1m[92m   Compiling[0m i-slint-renderer-software v1.19.1
+[1m[92m   Compiling[0m webbrowser v1.2.4
+[1m[92m   Compiling[0m itertools v0.15.0
+[1m[92m   Compiling[0m imgref v1.12.3
+[1m[92m   Compiling[0m wardocat-api v0.2.16 (D:\a\Concat\Concat\src\crates\wardocat-api)
+[1m[92m   Compiling[0m i-slint-backend-winit v1.19.1
+[1m[92m   Compiling[0m option-ext v0.2.0
+[1m[92m   Compiling[0m dirs-sys v0.5.0
+[1m[92m   Compiling[0m i-slint-backend-selector v1.19.1
+[1m[92m   Compiling[0m wardocat-wardo v0.2.16 (D:\a\Concat\Concat\src\crates\wardocat-wardo)
+[1m[93mwarning[0m[1m[97m: unused variable: `at`[0m
+   [1m[96m--> [0mcrates\wardocat-wardo\src\anim.rs:439:24
+    [1m[96m|[0m
+[1m[96m439[0m [1m[96m|[0m     for (index, (unit, at)) in units.iter_mut().zip(when).enumerate() {
+    [1m[96m|[0m                        [1m[93m^^[0m [1m[93mhelp: if this is intentional, prefix it with an underscore: `_at`[0m
+    [1m[96m|[0m
+    [1m[96m= [0m[1m[97mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+[1m[93mwarning[0m: `wardocat-wardo` (lib) generated 1 warning (run `cargo fix --lib -p wardocat-wardo` to apply 1 suggestion)
+[1m[92m   Compiling[0m wardocat-server v0.2.16 (D:\a\Concat\Concat\src\crates\wardocat-server)
+[1m[92m   Compiling[0m normpath v1.5.1
+[1m[92m   Compiling[0m opener v0.8.5
+[1m[92m   Compiling[0m wardocat-mcp v0.2.16 (D:\a\Concat\Concat\src\crates\wardocat-mcp)
+[1m[93mwarning[0m[1m[97m: function `preset_of` is never used[0m
+   [1m[96m--> [0mcrates\wardocat-mcp\src\tools.rs:599:4
+    [1m[96m|[0m
+[1m[96m599[0m [1m[96m|[0m fn preset_of(answer: &str) -> &str {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^[0m
+    [1m[96m|[0m
+    [1m[96m= [0m[1m[97mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[92m   Compiling[0m slint v1.19.1
+[1m[93mwarning[0m: wardocat@0.2.16: The property 'viewport-height' has been deprecated: Please use 'content-height' instead
+[1m[93mwarning[0m: wardocat@0.2.16:     --> D:\a\Concat\Concat\src\crates\wardocat\ui\primitives\modal.slint:248:17
+[1m[93mwarning[0m: wardocat@0.2.16:      |
+[1m[93mwarning[0m: wardocat@0.2.16:  248 |                 viewport-height: Math.max(self.height, content.preferred-height);
+[1m[93mwarning[0m: wardocat@0.2.16:      |                 ^^^^^^^^^^^^^^^
+[1m[93mwarning[0m: wardocat@0.2.16:      |
+[1m[93mwarning[0m: wardocat@0.2.16: The property 'viewport-height' has been deprecated: Please use 'content-height' instead
+[1m[93mwarning[0m: wardocat@0.2.16:     --> D:\a\Concat\Concat\src\crates\wardocat\ui\primitives\modal.slint:252:38
+[1m[93mwarning[0m: wardocat@0.2.16:      |
+[1m[93mwarning[0m: wardocat@0.2.16:  252 |                     height: scroller.viewport-height;
+[1m[93mwarning[0m: wardocat@0.2.16:      |                                      ^^^^^^^^^^^^^^^
+[1m[93mwarning[0m: wardocat@0.2.16: Component is neither used nor exported
+[1m[93mwarning[0m: wardocat@0.2.16:     --> D:\a\Concat\Concat\src\crates\wardocat\ui\start.slint:1367:1
+[1m[93mwarning[0m: wardocat@0.2.16:      |
+[1m[93mwarning[0m: wardocat@0.2.16: 1367 | / component TextLink inherits Pressable {
+[1m[93mwarning[0m: wardocat@0.2.16: 1368 | |     in property <string> text;
+[1m[93mwarning[0m: wardocat@0.2.16: 1369 | |
+[1m[93mwarning[0m: wardocat@0.2.16: 1370 | |     label: root.text;
+[1m[93mwarning[0m: wardocat@0.2.16: ...    |
+[1m[93mwarning[0m: wardocat@0.2.16: 1395 | | }
+[1m[93mwarning[0m: wardocat@0.2.16:      | |_^
+[1m[92m   Compiling[0m dirs v6.0.0
+[1m[92m   Compiling[0m rfd v0.17.2
+[1m[92m   Compiling[0m wardocat-footage v0.2.16 (D:\a\Concat\Concat\src\crates\wardocat-footage)
+[1m[92m   Compiling[0m wardocat v0.2.16 (D:\a\Concat\Concat\src\crates\wardocat)
+[1m[93mwarning[0m: `wardocat-mcp` (lib) generated 1 warning
+[1m[92m    Finished[0m `app` profile [optimized] target(s) in 31m 19s
 
